@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use SignalMoat or its test results, please cite the whitepaper below."
+type: software
+title: SignalMoat
+abstract: "An open-source agent firewall and early-warning layer for web apps."
+authors:
+  - family-names: Saraf
+    given-names: Siddharth
+version: "0.5.0"
+license: Apache-2.0
+repository-code: "https://github.com/XSiddhSaraf/signalmoat"
+keywords:
+  - AI agents
+  - bot detection
+  - web application firewall
+  - Web Bot Auth
+  - JA4
+  - account takeover
+preferred-citation:
+  type: report
+  title: "SignalMoat whitepaper: an agent firewall tested against live attacks"
+  authors:
+    - family-names: Saraf
+      given-names: Siddharth
+  year: 2026
+  month: 12
+  date-published: 2026-12-17
+  version: "1.0"
+  doi: 10.5281/zenodo.25343002
+  url: "https://doi.org/10.5281/zenodo.25343002"
+  publisher:
+    name: Zenodo
+  license: CC-BY-4.0

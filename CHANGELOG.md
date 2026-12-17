@@ -15,6 +15,8 @@ number and are released together.
 - `benchmarks/live-eval/`: the live test bed behind the whitepaper (real app, Redis,
   HTTPS Web Bot Auth key directory, 21 traffic scenarios, latency benchmark) with the
   raw logs of the reported runs.
+- `CITATION.cff` and a DOI badge: the whitepaper is archived on Zenodo as
+  [10.5281/zenodo.25343002](https://doi.org/10.5281/zenodo.25343002).
 
 ## 0.5.0
 

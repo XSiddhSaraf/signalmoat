@@ -25,11 +25,12 @@ footer{margin-top:40px;color:var(--mute);font-size:14px}
 <body>
 <main>
 <h1>SignalMoat whitepaper: an agent firewall tested against live attacks</h1>
-<p class="by">Siddharth Saraf · 17 December 2026</p>
+<p class="by">Siddharth Saraf · 17 December 2026 · DOI <a href="https://doi.org/10.5281/zenodo.25343002">10.5281/zenodo.25343002</a></p>
 <p class="cta">
 <a class="primary" href="signalmoat-whitepaper.pdf">Download the PDF</a>
 <a href="https://github.com/XSiddhSaraf/signalmoat/blob/main/docs/whitepaper/README.md">Read it on GitHub</a>
 <a href="https://github.com/XSiddhSaraf/signalmoat/tree/main/benchmarks/live-eval">Test bed and raw logs</a>
+<a href="https://doi.org/10.5281/zenodo.25343002">Zenodo record</a>
 </p>
 <h2>Abstract</h2>
 <p>In three identical live runs, SignalMoat 0.5.0 raised the expected alert for all 16 attacks and both state-store outage checks, raised none for 447 legitimate requests, and added about 1.3 ms per request.</p>
@@ -37,6 +38,9 @@ footer{margin-top:40px;color:var(--mute);font-size:14px}
 <p>Every alert arrived within 4.3 ms of the request that triggered it. The runs also show the limits: eleven of the sixteen attacks were detected but not stopped, because sign-in, session and identity signals alert rather than block. We give the policy that closes the sign-in gap, checked against the same app, and publish the harness and every log so others can repeat the test.</p>
 <h2>What was tested</h2>
 <p><img src="pipeline.png" alt="SignalMoat 0.5.0 decision pipeline: eight request checks before the app, three response checks after it, Redis shared state and alerts" width="672"></p>
+<h2>How to cite</h2>
+<p>Saraf, S. (2026). <em>SignalMoat whitepaper: an agent firewall tested against live attacks</em> (Version 1.0). Zenodo. <a href="https://doi.org/10.5281/zenodo.25343002">https://doi.org/10.5281/zenodo.25343002</a></p>
+<p>Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Citation file: <a href="https://github.com/XSiddhSaraf/signalmoat/blob/main/CITATION.cff">CITATION.cff</a>.</p>
 <footer><a href="../architecture/">Interactive architecture tour</a> · <a href="https://github.com/XSiddhSaraf/signalmoat">SignalMoat on GitHub</a></footer>
 </main>
 </body>
