@@ -1,6 +1,6 @@
 # SignalMoat whitepaper: an agent firewall tested against live attacks
 
-Siddharth Saraf · 17 December 2026 · [PDF](signalmoat-whitepaper.pdf)
+Siddharth Saraf · 17 December 2026 · [PDF](signalmoat-whitepaper.pdf) · DOI [10.5281/zenodo.25343002](https://doi.org/10.5281/zenodo.25343002)
 
 ## Abstract
 
@@ -242,3 +242,22 @@ Verbatim lines from run `eval-20261217T161910Z`. Timestamps are Unix seconds (UT
 ```
 
 Some alert lines above are shortened to their key fields; the full records, with `dedupe_key` and `timestamp`, are in the repository.
+
+## How to cite
+
+Saraf, S. (2026). *SignalMoat whitepaper: an agent firewall tested against live attacks* (Version 1.0). Zenodo. https://doi.org/10.5281/zenodo.25343002
+
+```bibtex
+@techreport{saraf2026signalmoat,
+  author      = {Saraf, Siddharth},
+  title       = {SignalMoat whitepaper: an agent firewall tested against live attacks},
+  institution = {Zenodo},
+  year        = {2026},
+  month       = dec,
+  version     = {1.0},
+  doi         = {10.5281/zenodo.25343002},
+  url         = {https://doi.org/10.5281/zenodo.25343002}
+}
+```
+
+Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

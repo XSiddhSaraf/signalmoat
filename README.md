@@ -2,6 +2,8 @@
 
 # SignalMoat
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25343002.svg)](https://doi.org/10.5281/zenodo.25343002)
+
 **An open-source agent firewall and early-warning layer for web apps.**
 Know *which* AI agent is calling your app, decide what each one may do, and get
 an alert within seconds when someone probes your app, brute-forces logins or
@@ -24,6 +26,7 @@ how the outcome changes.
 **Tested against live attacks:** the [whitepaper](https://github.com/XSiddhSaraf/signalmoat/blob/main/docs/whitepaper/README.md) ([PDF](https://github.com/XSiddhSaraf/signalmoat/raw/main/docs/whitepaper/signalmoat-whitepaper.pdf)) runs 0.5.0 against 16 attacks and a
 state-store outage over real sockets: every attack raised the right alert, 447 legitimate requests raised none,
 and about 1.3 ms was added per request. The test bed and every log are in [`benchmarks/live-eval`](https://github.com/XSiddhSaraf/signalmoat/tree/main/benchmarks/live-eval).
+Cite it as Saraf, S. (2026), Zenodo, https://doi.org/10.5281/zenodo.25343002 (see [`CITATION.cff`](https://github.com/XSiddhSaraf/signalmoat/blob/main/CITATION.cff)).
 
 ## Why
 
