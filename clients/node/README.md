@@ -10,7 +10,29 @@ This package is a thin, dependency-free client. The detection engine runs
 next to your app as a small service (the "decision API"), so every language
 gets exactly the same behaviour.
 
-> Status: alpha (0.2). Start with `mode: monitor` in your policy.
+> Status: alpha (0.5). Start with `mode: monitor` in your policy.
+
+## What it detects
+
+The engine in the decision API does the detecting; this package asks it about
+every request. All of it is configured in the same `signalmoat.yaml` as the
+other integrations ([full reference](https://github.com/XSiddhSaraf/signalmoat#what-it-detects)):
+
+- **Who is calling:** cryptographically verified AI agents (Web Bot Auth),
+  declared bots, scripts and browsers; `Googlebot` or `ChatGPT-User` claims
+  checked against the agent's published networks.
+- **Per-agent rules and rate limits:** for example "unverified bots may not
+  submit forms", "20 sign-ups a minute per network", "the Internet Archive's
+  network may read but not POST". Blocks answer 403 or 429.
+- **Probing:** honeypot paths and bursts of not-found paths (scanners and AI
+  attack agents).
+- **Sign-in attacks:** brute force per IP, credential stuffing site-wide,
+  password spraying per account, and a successful login right after a burst
+  of failures.
+- **Hijacked sessions:** a session cookie reused from another device, TLS
+  client or country.
+- **Sensitive actions:** an MFA device added, a device-code login approved, a
+  password reset, and similar.
 
 ## 1. Start the decision API
 
@@ -41,6 +63,19 @@ app.get("/", (req, res) => res.json({ caller: req.signalmoat.label })); // e.g. 
 ```
 
 Register it before your routes and body parsers.
+
+### Report sign-in outcomes (recommended)
+
+Status codes miss logins that fail with a 200 page or a redirect. Set this
+header on your sign-in responses and SignalMoat counts failures per IP, per
+account (only a hash of the id is kept) and site-wide:
+
+```js
+res.setHeader("x-signalmoat-auth", ok ? `success; user=${userId}` : `failure; user=${userId}`);
+```
+
+The middleware forwards it to the decision API once the response is sent.
+Change the header name with the `outcomeHeader` option.
 
 ## 2b. Next.js
 
@@ -74,8 +109,9 @@ Two things to know for Next.js and other web-standard runtimes:
   the internet, leave `trusted_proxy_hops: 0`: clients could otherwise forge
   the header. Rules, honeypot alerts and agent verification work either way;
   only IP bans and per-IP login counting need the address.
-- **Failed-login monitoring** needs the final response status, which
-  Next.js middleware cannot see. Use the Express middleware or SignalMoat's
+- **Response monitoring** (failed logins, the sign-in outcome header, scan
+  detection and watched actions) needs the final response, which Next.js
+  middleware cannot see. Use the Express middleware or SignalMoat's
   reverse-proxy mode if you need it.
 
 ## Options

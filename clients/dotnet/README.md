@@ -10,7 +10,29 @@ This package is a thin client with no dependencies beyond ASP.NET Core. The
 detection engine runs next to your app as a small service (the "decision
 API"), so every language gets exactly the same behaviour.
 
-> Status: alpha (0.2). Start with `mode: monitor` in your policy.
+> Status: alpha (0.5). Start with `mode: monitor` in your policy.
+
+## What it detects
+
+The engine in the decision API does the detecting; this package asks it about
+every request. All of it is configured in the same `signalmoat.yaml` as the
+other integrations ([full reference](https://github.com/XSiddhSaraf/signalmoat#what-it-detects)):
+
+- **Who is calling:** cryptographically verified AI agents (Web Bot Auth),
+  declared bots, scripts and browsers; `Googlebot` or `ChatGPT-User` claims
+  checked against the agent's published networks.
+- **Per-agent rules and rate limits:** for example "unverified bots may not
+  submit forms", "20 sign-ups a minute per network", "the Internet Archive's
+  network may read but not POST". Blocks answer 403 or 429.
+- **Probing:** honeypot paths and bursts of not-found paths (scanners and AI
+  attack agents).
+- **Sign-in attacks:** brute force per IP, credential stuffing site-wide,
+  password spraying per account, and a successful login right after a burst
+  of failures.
+- **Hijacked sessions:** a session cookie reused from another device, TLS
+  client or country.
+- **Sensitive actions:** an MFA device added, a device-code login approved, a
+  password reset, and similar.
 
 ## 1. Start the decision API
 
@@ -50,6 +72,11 @@ app.MapGet("/", (HttpContext context) =>
 
 app.Run();
 ```
+
+Sign-in monitoring uses the response status on the login paths in your
+policy (`login.paths`, `failure_statuses`, `success_statuses`). This package
+does not forward the `X-SignalMoat-Auth` outcome header yet; use the Node
+middleware or the reverse proxy if you need per-account counting.
 
 ## Options
 
