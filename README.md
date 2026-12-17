@@ -21,6 +21,10 @@ how the outcome changes.
 
 <a href="https://xsiddhsaraf.github.io/signalmoat/architecture/"><img src="https://raw.githubusercontent.com/XSiddhSaraf/signalmoat/main/assets/architecture-preview.png" alt="SignalMoat architecture: callers, TLS edge, three front doors, the nine-check decision engine, state store and alert pipeline" width="100%"></a>
 
+**Tested against live attacks:** the [whitepaper](https://github.com/XSiddhSaraf/signalmoat/blob/main/docs/whitepaper/README.md) ([PDF](https://github.com/XSiddhSaraf/signalmoat/raw/main/docs/whitepaper/signalmoat-whitepaper.pdf)) runs 0.5.0 against 16 attacks and a
+state-store outage over real sockets: every attack raised the right alert, 447 legitimate requests raised none,
+and about 1.3 ms was added per request. The test bed and every log are in [`benchmarks/live-eval`](https://github.com/XSiddhSaraf/signalmoat/tree/main/benchmarks/live-eval).
+
 ## Why
 
 Bot traffic is no longer "bot vs human". AI agents browse with real browsers
