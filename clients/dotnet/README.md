@@ -1,6 +1,8 @@
-<img src="https://raw.githubusercontent.com/XSiddhSaraf/signalmoat/main/assets/signalmoat-icon-256.png" alt="SignalMoat" width="96" height="96" align="right">
+<p align="center">
+  <img src="https://raw.githubusercontent.com/XSiddhSaraf/signalmoat/main/assets/signalmoat-icon-256.png" alt="SignalMoat logo" width="112" height="112">
+</p>
 
-# SignalMoat.AspNetCore
+<h1 align="center">SignalMoat.AspNetCore</h1>
 
 SignalMoat middleware for **ASP.NET Core** (.NET 8 and .NET 10).
 Know which AI agent is calling your app, decide what each one may do, and get

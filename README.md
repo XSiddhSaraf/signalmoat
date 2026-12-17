@@ -1,6 +1,8 @@
-<img src="https://raw.githubusercontent.com/XSiddhSaraf/signalmoat/main/assets/signalmoat-icon-256.png" alt="SignalMoat" width="96" height="96" align="right">
+<p align="center">
+  <img src="https://raw.githubusercontent.com/XSiddhSaraf/signalmoat/main/assets/signalmoat-icon-256.png" alt="SignalMoat logo" width="112" height="112">
+</p>
 
-# SignalMoat
+<h1 align="center">SignalMoat</h1>
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25343002.svg)](https://doi.org/10.5281/zenodo.25343002)
 
