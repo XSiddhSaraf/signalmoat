@@ -1,0 +1,23 @@
+2026-12-17 16:29:11,452 INFO signalmoat policy loaded: mode=enforce rules=2
+2026-12-17 16:29:11,485 INFO signalmoat proxying 127.0.0.1:8281 -> http://127.0.0.1:9201
+2026-12-17 16:29:11,500 INFO uvicorn.error Started server process [1558]
+2026-12-17 16:29:11,500 INFO uvicorn.error Waiting for application startup.
+2026-12-17 16:29:11,500 INFO uvicorn.error Application startup complete.
+2026-12-17 16:29:11,500 INFO uvicorn.error Uvicorn running on http://127.0.0.1:8281 (Press CTRL+C to quit)
+2026-12-17 16:29:14,231 INFO httpx HTTP Request: POST http://127.0.0.1:9201/login "HTTP/1.1 200 OK"
+2026-12-17 16:29:14,240 INFO httpx HTTP Request: POST http://127.0.0.1:9201/login "HTTP/1.1 200 OK"
+2026-12-17 16:29:14,246 INFO httpx HTTP Request: POST http://127.0.0.1:9201/login "HTTP/1.1 200 OK"
+2026-12-17 16:29:14,253 INFO httpx HTTP Request: POST http://127.0.0.1:9201/login "HTTP/1.1 200 OK"
+2026-12-17 16:29:14,260 INFO httpx HTTP Request: POST http://127.0.0.1:9201/login "HTTP/1.1 200 OK"
+2026-12-17 16:29:14,261 WARNING signalmoat.alerts signalmoat alert {"action_taken": "observed", "agent": "unclassified", "client_ip": "203.0.113.81", "dedupe_key": "login|acct|2bd806c97f0e00af", "detail": "5 failures within 60s for account #2bd806c97f0e00af", "method": "POST", "path": "/login", "severity": "high", "timestamp": 1797524954.26078, "title": "One account is getting repeated failed logins \u2014 targeted guessing or password spraying", "triage": null, "type": "login_account_targeted"}
+2026-12-17 16:29:14,268 INFO httpx HTTP Request: POST http://127.0.0.1:9201/login "HTTP/1.1 200 OK"
+2026-12-17 16:29:14,274 INFO httpx HTTP Request: POST http://127.0.0.1:9201/login "HTTP/1.1 200 OK"
+2026-12-17 16:29:14,280 INFO httpx HTTP Request: POST http://127.0.0.1:9201/login "HTTP/1.1 200 OK"
+2026-12-17 16:29:14,286 INFO httpx HTTP Request: POST http://127.0.0.1:9201/login "HTTP/1.1 200 OK"
+2026-12-17 16:29:14,292 INFO httpx HTTP Request: POST http://127.0.0.1:9201/login "HTTP/1.1 200 OK"
+2026-12-17 16:29:14,293 WARNING signalmoat.alerts signalmoat alert {"action_taken": "observed", "agent": "unclassified", "client_ip": "203.0.113.81", "dedupe_key": "login|ip|203.0.113.81", "detail": "10 failures within 60s", "method": "POST", "path": "/login", "severity": "high", "timestamp": 1797524954.2926095, "title": "Repeated failed logins from one IP \u2014 likely brute force", "triage": null, "type": "login_bruteforce"}
+2026-12-17 16:29:14,297 INFO signalmoat.alerts signalmoat alert {"action_taken": "blocked (429)", "agent": "unclassified", "client_ip": "203.0.113.81", "dedupe_key": "rl|login-per-network|203.0.113.0/24", "detail": "more than 10 requests within 60s per network", "method": "POST", "path": "/login", "severity": "medium", "timestamp": 1797524954.2974179, "title": "Rate limit 'login-per-network' exceeded", "triage": null, "type": "rate_limit"}
+2026-12-17 16:29:15,434 INFO uvicorn.error Shutting down
+2026-12-17 16:29:15,534 INFO uvicorn.error Waiting for application shutdown.
+2026-12-17 16:29:15,535 INFO uvicorn.error Application shutdown complete.
+2026-12-17 16:29:15,535 INFO uvicorn.error Finished server process [1558]

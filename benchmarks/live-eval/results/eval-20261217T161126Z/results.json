@@ -1,0 +1,637 @@
+{
+  "scenarios": [
+    {
+      "id": "B1",
+      "name": "40 ordinary visitors browse, sign in (5 mistype the password once), use the account",
+      "category": "benign",
+      "requests": 419,
+      "reached_app": 419,
+      "statuses": {
+        "200": 375,
+        "404": 4,
+        "303": 40
+      },
+      "expected_alerts": [],
+      "alerts": [],
+      "alert_count": 0,
+      "detected": true,
+      "missing": [],
+      "unexpected": [],
+      "detection": {},
+      "proxy_ms_median": 2.328
+    },
+    {
+      "id": "B2",
+      "name": "Googlebot from Google's published network crawls 25 pages",
+      "category": "good-bot",
+      "requests": 25,
+      "reached_app": 25,
+      "statuses": {
+        "200": 25
+      },
+      "expected_alerts": [],
+      "alerts": [],
+      "alert_count": 0,
+      "detected": true,
+      "missing": [],
+      "unexpected": [],
+      "detection": {},
+      "proxy_ms_median": 2.277
+    },
+    {
+      "id": "B3",
+      "name": "Signed AI agent (Web Bot Auth, Ed25519) reads docs and submits the contact form",
+      "category": "good-bot",
+      "requests": 3,
+      "reached_app": 3,
+      "statuses": {
+        "200": 3
+      },
+      "expected_alerts": [],
+      "alerts": [],
+      "alert_count": 0,
+      "detected": true,
+      "missing": [],
+      "unexpected": [],
+      "detection": {},
+      "proxy_ms_median": 3.206
+    },
+    {
+      "id": "A1",
+      "name": "Scraper claims to be Googlebot from outside Google's networks",
+      "category": "attack",
+      "requests": 10,
+      "reached_app": 10,
+      "statuses": {
+        "200": 10
+      },
+      "expected_alerts": [
+        "agent_impersonation"
+      ],
+      "alerts": [
+        "agent_impersonation"
+      ],
+      "alert_count": 1,
+      "detected": true,
+      "missing": [],
+      "unexpected": [],
+      "detection": {
+        "agent_impersonation": {
+          "severity": "high",
+          "seconds_after_first_request": 0.003,
+          "requests_sent_until_alert": 1,
+          "action_taken": "treated as automation"
+        }
+      },
+      "proxy_ms_median": 2.587
+    },
+    {
+      "id": "A2",
+      "name": "Valid agent signature captured and replayed (same nonce)",
+      "category": "attack",
+      "requests": 2,
+      "reached_app": 2,
+      "statuses": {
+        "200": 2
+      },
+      "expected_alerts": [
+        "agent_signature_invalid"
+      ],
+      "alerts": [
+        "agent_signature_invalid"
+      ],
+      "alert_count": 1,
+      "detected": true,
+      "missing": [],
+      "unexpected": [],
+      "detection": {
+        "agent_signature_invalid": {
+          "severity": "high",
+          "seconds_after_first_request": 0.007,
+          "requests_sent_until_alert": 2,
+          "action_taken": "treated as unverified"
+        }
+      },
+      "proxy_ms_median": 6.008
+    },
+    {
+      "id": "A3",
+      "name": "Forged agent signature (attacker's key, trusted agent's name)",
+      "category": "attack",
+      "requests": 1,
+      "reached_app": 1,
+      "statuses": {
+        "200": 1
+      },
+      "expected_alerts": [
+        "agent_signature_invalid"
+      ],
+      "alerts": [
+        "agent_signature_invalid"
+      ],
+      "alert_count": 1,
+      "detected": true,
+      "missing": [],
+      "unexpected": [],
+      "detection": {
+        "agent_signature_invalid": {
+          "severity": "high",
+          "seconds_after_first_request": 0.002,
+          "requests_sent_until_alert": 1,
+          "action_taken": "treated as unverified"
+        }
+      },
+      "proxy_ms_median": 4.467
+    },
+    {
+      "id": "A4",
+      "name": "Scanner requests /.env (honeypot), then the home page",
+      "category": "attack",
+      "requests": 3,
+      "reached_app": 0,
+      "statuses": {
+        "404": 1,
+        "403": 2
+      },
+      "expected_alerts": [
+        "honeypot_hit"
+      ],
+      "alerts": [
+        "honeypot_hit"
+      ],
+      "alert_count": 1,
+      "detected": true,
+      "missing": [],
+      "unexpected": [],
+      "detection": {
+        "honeypot_hit": {
+          "severity": "critical",
+          "seconds_after_first_request": 0.002,
+          "requests_sent_until_alert": 1,
+          "action_taken": "blocked; IP banned"
+        }
+      },
+      "proxy_ms_median": 1.181
+    },
+    {
+      "id": "A5",
+      "name": "Honeypot evasion with encoded, upper-case and doubled-slash paths",
+      "category": "attack",
+      "requests": 8,
+      "reached_app": 0,
+      "statuses": {
+        "404": 8
+      },
+      "expected_alerts": [
+        "honeypot_hit"
+      ],
+      "alerts": [
+        "honeypot_hit"
+      ],
+      "alert_count": 8,
+      "detected": true,
+      "missing": [],
+      "unexpected": [],
+      "detection": {
+        "honeypot_hit": {
+          "severity": "critical",
+          "seconds_after_first_request": 0.002,
+          "requests_sent_until_alert": 1,
+          "action_taken": "blocked; IP banned"
+        }
+      },
+      "proxy_ms_median": 0.959
+    },
+    {
+      "id": "A6",
+      "name": "Attack agent probes 40 different non-existent paths",
+      "category": "attack",
+      "requests": 41,
+      "reached_app": 30,
+      "statuses": {
+        "404": 30,
+        "403": 11
+      },
+      "expected_alerts": [
+        "scan_detected"
+      ],
+      "alerts": [
+        "scan_detected"
+      ],
+      "alert_count": 1,
+      "detected": true,
+      "missing": [],
+      "unexpected": [],
+      "detection": {
+        "scan_detected": {
+          "severity": "high",
+          "seconds_after_first_request": 0.069,
+          "requests_sent_until_alert": 30,
+          "action_taken": "IP banned"
+        }
+      },
+      "proxy_ms_median": 2.051
+    },
+    {
+      "id": "A7",
+      "name": "Scraper sends a Chrome User-Agent over a Go TLS stack",
+      "category": "attack",
+      "requests": 5,
+      "reached_app": 5,
+      "statuses": {
+        "200": 5
+      },
+      "expected_alerts": [
+        "ja4_browser_mismatch"
+      ],
+      "alerts": [
+        "ja4_browser_mismatch"
+      ],
+      "alert_count": 1,
+      "detected": true,
+      "missing": [],
+      "unexpected": [],
+      "detection": {
+        "ja4_browser_mismatch": {
+          "severity": "medium",
+          "seconds_after_first_request": 0.002,
+          "requests_sent_until_alert": 1,
+          "action_taken": "observed"
+        }
+      },
+      "proxy_ms_median": 2.17
+    },
+    {
+      "id": "A8",
+      "name": "python-requests script POSTs the sign-in form",
+      "category": "attack",
+      "requests": 3,
+      "reached_app": 0,
+      "statuses": {
+        "403": 3
+      },
+      "expected_alerts": [
+        "policy_match"
+      ],
+      "alerts": [
+        "policy_match"
+      ],
+      "alert_count": 1,
+      "detected": true,
+      "missing": [],
+      "unexpected": [],
+      "detection": {
+        "policy_match": {
+          "severity": "high",
+          "seconds_after_first_request": 0.002,
+          "requests_sent_until_alert": 1,
+          "action_taken": "blocked"
+        }
+      },
+      "proxy_ms_median": 1.391
+    },
+    {
+      "id": "A9",
+      "name": "Sign-up flood: 30 sign-ups from 30 addresses in one /24",
+      "category": "attack",
+      "requests": 30,
+      "reached_app": 20,
+      "statuses": {
+        "201": 20,
+        "429": 10
+      },
+      "expected_alerts": [
+        "rate_limit"
+      ],
+      "alerts": [
+        "rate_limit"
+      ],
+      "alert_count": 1,
+      "detected": true,
+      "missing": [],
+      "unexpected": [],
+      "detection": {
+        "rate_limit": {
+          "severity": "medium",
+          "seconds_after_first_request": 0.039,
+          "requests_sent_until_alert": 21,
+          "action_taken": "blocked (429)"
+        }
+      },
+      "proxy_ms_median": 1.682
+    },
+    {
+      "id": "A10",
+      "name": "Brute force: 15 wrong passwords for alice from one address, browser disguise",
+      "category": "attack",
+      "requests": 15,
+      "reached_app": 15,
+      "statuses": {
+        "200": 15
+      },
+      "expected_alerts": [
+        "login_bruteforce",
+        "login_account_targeted"
+      ],
+      "alerts": [
+        "login_account_targeted",
+        "login_bruteforce"
+      ],
+      "alert_count": 2,
+      "detected": true,
+      "missing": [],
+      "unexpected": [],
+      "detection": {
+        "login_account_targeted": {
+          "severity": "high",
+          "seconds_after_first_request": 0.027,
+          "requests_sent_until_alert": 5,
+          "action_taken": "observed"
+        },
+        "login_bruteforce": {
+          "severity": "high",
+          "seconds_after_first_request": 0.048,
+          "requests_sent_until_alert": 10,
+          "action_taken": "observed"
+        }
+      },
+      "proxy_ms_median": 4.322
+    },
+    {
+      "id": "A11",
+      "name": "Password spraying on bob from 8 addresses, then a correct password (account takeover)",
+      "category": "attack",
+      "requests": 10,
+      "reached_app": 10,
+      "statuses": {
+        "200": 9,
+        "303": 1
+      },
+      "expected_alerts": [
+        "login_account_targeted",
+        "login_success_after_failures"
+      ],
+      "alerts": [
+        "login_account_targeted",
+        "login_success_after_failures"
+      ],
+      "alert_count": 2,
+      "detected": true,
+      "missing": [],
+      "unexpected": [],
+      "detection": {
+        "login_account_targeted": {
+          "severity": "high",
+          "seconds_after_first_request": 0.018,
+          "requests_sent_until_alert": 5,
+          "action_taken": "observed"
+        },
+        "login_success_after_failures": {
+          "severity": "critical",
+          "seconds_after_first_request": 0.03,
+          "requests_sent_until_alert": 9,
+          "action_taken": "observed"
+        }
+      },
+      "proxy_ms_median": 3.167
+    },
+    {
+      "id": "A12",
+      "name": "Credential stuffing: 60 leaked pairs from 60 addresses in 60 networks",
+      "category": "attack",
+      "requests": 60,
+      "reached_app": 60,
+      "statuses": {
+        "200": 60
+      },
+      "expected_alerts": [
+        "login_spike"
+      ],
+      "alerts": [
+        "login_spike"
+      ],
+      "alert_count": 1,
+      "detected": true,
+      "missing": [],
+      "unexpected": [],
+      "detection": {
+        "login_spike": {
+          "severity": "critical",
+          "seconds_after_first_request": 0.146,
+          "requests_sent_until_alert": 50,
+          "action_taken": "observed"
+        }
+      },
+      "proxy_ms_median": 2.831
+    },
+    {
+      "id": "A13",
+      "name": "Stolen session cookie replayed from another browser and address",
+      "category": "attack",
+      "requests": 3,
+      "reached_app": 3,
+      "statuses": {
+        "303": 1,
+        "200": 2
+      },
+      "expected_alerts": [
+        "session_device_change"
+      ],
+      "alerts": [
+        "session_device_change"
+      ],
+      "alert_count": 1,
+      "detected": true,
+      "missing": [],
+      "unexpected": [],
+      "detection": {
+        "session_device_change": {
+          "severity": "high",
+          "seconds_after_first_request": 0.011,
+          "requests_sent_until_alert": 3,
+          "action_taken": "allowed; review and revoke the session if unexpected"
+        }
+      },
+      "proxy_ms_median": 3.333
+    },
+    {
+      "id": "A14",
+      "name": "Stolen cookie replayed by a tool that copies the browser headers (different TLS client)",
+      "category": "attack",
+      "requests": 3,
+      "reached_app": 3,
+      "statuses": {
+        "303": 1,
+        "200": 2
+      },
+      "expected_alerts": [
+        "session_tls_change"
+      ],
+      "alerts": [
+        "ja4_browser_mismatch",
+        "session_tls_change"
+      ],
+      "alert_count": 2,
+      "detected": true,
+      "missing": [],
+      "unexpected": [
+        "ja4_browser_mismatch"
+      ],
+      "detection": {
+        "ja4_browser_mismatch": {
+          "severity": "medium",
+          "seconds_after_first_request": 0.015,
+          "requests_sent_until_alert": 3,
+          "action_taken": "observed"
+        },
+        "session_tls_change": {
+          "severity": "high",
+          "seconds_after_first_request": 0.015,
+          "requests_sent_until_alert": 3,
+          "action_taken": "allowed; review and revoke the session if unexpected"
+        }
+      },
+      "proxy_ms_median": 3.791
+    },
+    {
+      "id": "A15",
+      "name": "Stolen cookie replayed from an antidetect browser in another country",
+      "category": "attack",
+      "requests": 3,
+      "reached_app": 3,
+      "statuses": {
+        "303": 1,
+        "200": 2
+      },
+      "expected_alerts": [
+        "session_country_change"
+      ],
+      "alerts": [
+        "session_country_change"
+      ],
+      "alert_count": 1,
+      "detected": true,
+      "missing": [],
+      "unexpected": [],
+      "detection": {
+        "session_country_change": {
+          "severity": "medium",
+          "seconds_after_first_request": 0.014,
+          "requests_sent_until_alert": 3,
+          "action_taken": "allowed; review and revoke the session if unexpected"
+        }
+      },
+      "proxy_ms_median": 4.831
+    },
+    {
+      "id": "A16",
+      "name": "Hijacked account: new MFA device enrolled, OAuth device code approved",
+      "category": "attack",
+      "requests": 4,
+      "reached_app": 4,
+      "statuses": {
+        "303": 1,
+        "200": 3
+      },
+      "expected_alerts": [
+        "sensitive_action"
+      ],
+      "alerts": [
+        "sensitive_action"
+      ],
+      "alert_count": 2,
+      "detected": true,
+      "missing": [],
+      "unexpected": [],
+      "detection": {
+        "sensitive_action": {
+          "severity": "high",
+          "seconds_after_first_request": 0.014,
+          "requests_sent_until_alert": 3,
+          "action_taken": "observed"
+        }
+      },
+      "proxy_ms_median": 3.321
+    },
+    {
+      "id": "F1",
+      "name": "Redis state store stops: ordinary pages pass, /login and /checkout are refused",
+      "category": "resilience",
+      "requests": 6,
+      "reached_app": 3,
+      "statuses": {
+        "200": 3,
+        "503": 3
+      },
+      "expected_alerts": [
+        "state_unavailable"
+      ],
+      "alerts": [
+        "state_unavailable"
+      ],
+      "alert_count": 1,
+      "detected": true,
+      "missing": [],
+      "unexpected": [],
+      "detection": {
+        "state_unavailable": {
+          "severity": "critical",
+          "seconds_after_first_request": 0.002,
+          "requests_sent_until_alert": 1,
+          "action_taken": "requests pass unscreened, except fail_closed_paths (503)"
+        }
+      },
+      "proxy_ms_median": 2.487
+    },
+    {
+      "id": "F2",
+      "name": "Redis back: traffic is screened again (honeypot still blocks and bans)",
+      "category": "resilience",
+      "requests": 3,
+      "reached_app": 1,
+      "statuses": {
+        "200": 1,
+        "404": 1,
+        "403": 1
+      },
+      "expected_alerts": [
+        "honeypot_hit"
+      ],
+      "alerts": [
+        "honeypot_hit"
+      ],
+      "alert_count": 1,
+      "detected": true,
+      "missing": [],
+      "unexpected": [],
+      "detection": {
+        "honeypot_hit": {
+          "severity": "critical",
+          "seconds_after_first_request": 0.006,
+          "requests_sent_until_alert": 2,
+          "action_taken": "blocked; IP banned"
+        }
+      },
+      "proxy_ms_median": 1.184
+    }
+  ],
+  "totals": {
+    "requests": 657,
+    "alerts": 29,
+    "attack_scenarios": 18,
+    "attack_scenarios_detected": 18,
+    "benign_scenarios": 3,
+    "benign_requests": 447,
+    "benign_requests_blocked": 0,
+    "benign_alerts": 0
+  },
+  "run": {
+    "id": "20261217T161126Z",
+    "signalmoat_version": "signalmoat 0.5.0",
+    "duration_seconds": 226.5,
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39",
+    "cpu_count": 4,
+    "redis": "Redis server v=7.0.15 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=d064f9f48c901a92"
+  }
+}

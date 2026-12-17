@@ -4,6 +4,18 @@ All notable changes to SignalMoat (called SentryCove up to 0.2.1) are recorded h
 Node package, the .NET package and the container image share one version
 number and are released together.
 
+## Unreleased
+
+### Fixed
+- The Redis state backend passed redis-py's synchronous `Retry` to the asyncio client,
+  so redis-py 8 logged a `UserWarning` at start-up. It now uses `redis.asyncio.retry.Retry`
+  (present in every supported redis-py, 5.0 and later; behaviour unchanged: no client-side retries).
+
+### Added
+- `benchmarks/live-eval/`: the live test bed behind the whitepaper (real app, Redis,
+  HTTPS Web Bot Auth key directory, 21 traffic scenarios, latency benchmark) with the
+  raw logs of the reported runs.
+
 ## 0.5.0
 
 ### Added

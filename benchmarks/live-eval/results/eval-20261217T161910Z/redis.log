@@ -1,0 +1,24 @@
+1271:C 17 Dec 2026 16:19:10.891 # oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+1271:C 17 Dec 2026 16:19:10.891 # Redis version=7.0.15, bits=64, commit=00000000, modified=0, pid=1271, just started
+1271:C 17 Dec 2026 16:19:10.891 # Configuration loaded
+1271:M 17 Dec 2026 16:19:10.891 * monotonic clock: POSIX clock_gettime
+1271:M 17 Dec 2026 16:19:10.891 # Warning: Could not create server TCP listening socket ::*:6390: unable to bind socket, errno: 97
+1271:M 17 Dec 2026 16:19:10.892 * Running mode=standalone, port=6390.
+1271:M 17 Dec 2026 16:19:10.892 # Server initialized
+1271:M 17 Dec 2026 16:19:10.892 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+1271:M 17 Dec 2026 16:19:10.892 * Ready to accept connections
+1271:signal-handler (1797524567) Received SIGTERM scheduling shutdown...
+1271:M 17 Dec 2026 16:22:47.674 # User requested shutdown...
+1271:M 17 Dec 2026 16:22:47.674 # Redis is now ready to exit, bye bye...
+1369:C 17 Dec 2026 16:22:49.709 # oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+1369:C 17 Dec 2026 16:22:49.709 # Redis version=7.0.15, bits=64, commit=00000000, modified=0, pid=1369, just started
+1369:C 17 Dec 2026 16:22:49.709 # Configuration loaded
+1369:M 17 Dec 2026 16:22:49.710 * monotonic clock: POSIX clock_gettime
+1369:M 17 Dec 2026 16:22:49.710 # Warning: Could not create server TCP listening socket ::*:6390: unable to bind socket, errno: 97
+1369:M 17 Dec 2026 16:22:49.710 * Running mode=standalone, port=6390.
+1369:M 17 Dec 2026 16:22:49.710 # Server initialized
+1369:M 17 Dec 2026 16:22:49.710 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+1369:M 17 Dec 2026 16:22:49.710 * Ready to accept connections
+1369:signal-handler (1797524578) Received SIGTERM scheduling shutdown...
+1369:M 17 Dec 2026 16:22:58.440 # User requested shutdown...
+1369:M 17 Dec 2026 16:22:58.440 # Redis is now ready to exit, bye bye...
