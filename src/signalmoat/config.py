@@ -18,6 +18,25 @@ Severity = Literal["low", "medium", "high", "critical"]
 
 AGENT_KINDS = ("verified", "declared", "automation", "unclassified")
 _SELECTOR_RE = re.compile(r"^(\*|(verified|declared|automation|unclassified)(:[A-Za-z0-9_.\-]+)?)$")
+_NAME = r"^[A-Za-z0-9_.\-]{1,64}$"
+_NETWORK_SELECTOR_RE = re.compile(r"^(\*|!?[A-Za-z0-9_.\-]{1,64})$")
+_HEADER_NAME = r"^[A-Za-z0-9\-]{1,64}$"
+
+
+def _check_agent_selectors(v: list[str]) -> list[str]:
+    for sel in v:
+        if not _SELECTOR_RE.match(sel):
+            raise ValueError(
+                f"invalid agent selector {sel!r}; use '*', a kind ({', '.join(AGENT_KINDS)}) or 'kind:name'"
+            )
+    return v
+
+
+def _check_network_selectors(v: list[str]) -> list[str]:
+    for sel in v:
+        if not _NETWORK_SELECTOR_RE.match(sel):
+            raise ValueError(f"invalid network selector {sel!r}; use '*', a network list name or '!name'")
+    return v
 
 
 class _Strict(BaseModel):
@@ -58,6 +77,8 @@ class Rule(_Strict):
     #: JA4 TLS fingerprint patterns (``*`` wildcard), e.g. ``t13d191000_9dc949149365_*``.
     #: Anything other than ``*`` requires the ``ja4`` section to be enabled.
     ja4: list[str] = Field(default_factory=lambda: ["*"])
+    #: Source-network selectors: ``*``, names from ``networks`` / ``network_files``, or ``!name`` to exclude.
+    networks: list[str] = Field(default_factory=lambda: ["*"])
     action: Action
     severity: Severity = "medium"
 
@@ -77,12 +98,76 @@ class Rule(_Strict):
     @field_validator("agents")
     @classmethod
     def _selectors(cls, v: list[str]) -> list[str]:
-        for sel in v:
-            if not _SELECTOR_RE.match(sel):
-                raise ValueError(
-                    f"invalid agent selector {sel!r}; use '*', a kind ({', '.join(AGENT_KINDS)}) or 'kind:name'"
-                )
-        return v
+        return _check_agent_selectors(v)
+
+    @field_validator("networks")
+    @classmethod
+    def _networks(cls, v: list[str]) -> list[str]:
+        return _check_network_selectors(v)
+
+
+class RateLimit(_Strict):
+    """At most ``limit`` matching requests per ``window_seconds`` for each key."""
+
+    name: str = Field(pattern=_NAME)
+    paths: list[str] = Field(default_factory=lambda: ["*"])
+    methods: list[str] = Field(default_factory=lambda: ["*"])
+    agents: list[str] = Field(default_factory=lambda: ["*"])
+    networks: list[str] = Field(default_factory=lambda: ["*"])
+    #: What is counted: one client IP, its /24 (IPv4) or /48 (IPv6) network, one session
+    #: cookie (falls back to the IP when there is none), or all matching requests together.
+    key: Literal["ip", "network", "session", "global"] = "ip"
+    limit: int = Field(gt=0, le=1_000_000)
+    window_seconds: int = Field(default=60, gt=0, le=86_400)
+    action: Literal["monitor", "block"] = "monitor"
+    severity: Severity = "medium"
+    #: In enforce mode, also ban the client IP for this long once the limit is exceeded.
+    ban_seconds: int = Field(default=0, ge=0)
+
+    @field_validator("methods")
+    @classmethod
+    def _upper(cls, v: list[str]) -> list[str]:
+        return [m.upper() for m in v]
+
+    @field_validator("agents")
+    @classmethod
+    def _selectors(cls, v: list[str]) -> list[str]:
+        return _check_agent_selectors(v)
+
+    @field_validator("networks")
+    @classmethod
+    def _networks(cls, v: list[str]) -> list[str]:
+        return _check_network_selectors(v)
+
+
+class ScanConfig(_Strict):
+    """Probing detector: many different not-found paths from one client in a short window."""
+
+    enabled: bool = True
+    statuses: list[int] = Field(default_factory=lambda: [404])
+    distinct_paths: int = Field(default=30, gt=1, le=100_000)
+    window_seconds: int = Field(default=60, gt=0, le=86_400)
+    key: Literal["ip", "network"] = "ip"
+    severity: Severity = "high"
+    #: In enforce mode, ban the client IP for this long once a scan is detected (0 = alert only).
+    ban_seconds: int = Field(default=0, ge=0)
+
+
+class WatchRule(_Strict):
+    """Alert whenever a sensitive action succeeds (MFA enrolment, password reset, payout change...)."""
+
+    name: str = Field(pattern=_NAME)
+    paths: list[str]
+    methods: list[str] = Field(default_factory=lambda: ["POST", "PUT", "PATCH", "DELETE"])
+    #: Response statuses that mean the action succeeded.
+    statuses: list[int] = Field(default_factory=lambda: [200, 201, 202, 204, 302, 303])
+    severity: Severity = "high"
+    title: Optional[str] = Field(default=None, max_length=200)
+
+    @field_validator("methods")
+    @classmethod
+    def _upper(cls, v: list[str]) -> list[str]:
+        return [m.upper() for m in v]
 
 
 class HoneypotConfig(_Strict):
@@ -99,6 +184,20 @@ class LoginConfig(_Strict):
     per_ip_threshold: int = Field(default=10, gt=0)
     global_threshold: int = Field(default=200, gt=0)
     window_seconds: int = Field(default=60, gt=0)
+    #: Response header in which the app may report the outcome of a sign-in, e.g.
+    #: ``X-SignalMoat-Auth: failure; user=<opaque id>``. Works on any path and for any
+    #: status code (apps that answer 200 or 302 to a failed login). Removed before the
+    #: response leaves SignalMoat's Python middleware and proxy. Empty string disables it.
+    outcome_header: str = Field(default="x-signalmoat-auth", pattern=r"^([A-Za-z0-9\-]{1,64})?$")
+    #: Statuses on a login path that mean the sign-in succeeded (empty: only the header says so).
+    success_statuses: list[int] = Field(default_factory=list)
+    #: Failed sign-ins for one account (any IPs) within the window before alerting; needs ``user=``.
+    per_account_threshold: int = Field(default=5, gt=0)
+
+    @field_validator("outcome_header")
+    @classmethod
+    def _lower(cls, v: str) -> str:
+        return v.lower()
 
 
 class SessionConfig(_Strict):
@@ -106,6 +205,16 @@ class SessionConfig(_Strict):
     cookie_names: list[str] = Field(default_factory=list)
     ttl_seconds: int = Field(default=86400, gt=0)
     alert_on_ip_change: bool = False
+    #: Alert (high) when a session moves to a different TLS client (JA4). Needs the ja4 section.
+    alert_on_tls_change: bool = True
+    #: Header with the client's country set by your CDN, e.g. ``cf-ipcountry``. A session
+    #: moving country raises a medium alert. Needs trusted_proxy_hops >= 1.
+    country_header: Optional[str] = Field(default=None, pattern=_HEADER_NAME)
+
+    @field_validator("country_header")
+    @classmethod
+    def _lower(cls, v: Optional[str]) -> Optional[str]:
+        return v.lower() if v else v
 
 
 class SinkConfig(_Strict):
@@ -229,6 +338,8 @@ class Config(_Strict):
     version: Literal[1] = 1
     mode: Literal["monitor", "enforce"] = "monitor"
     fail_open: bool = True
+    #: Paths that refuse traffic (503) when SignalMoat cannot screen a request, even with fail_open.
+    fail_closed_paths: list[str] = Field(default_factory=list)
     trusted_proxy_hops: int = Field(default=0, ge=0, le=10)
     declared_bot_tokens: list[str] = Field(
         default_factory=lambda: [
@@ -272,6 +383,17 @@ class Config(_Strict):
     )
     web_bot_auth: WebBotAuthConfig = Field(default_factory=WebBotAuthConfig)
     rules: list[Rule] = Field(default_factory=list)
+    rate_limits: list[RateLimit] = Field(default_factory=list)
+    scan: ScanConfig = Field(default_factory=ScanConfig)
+    watch: list[WatchRule] = Field(default_factory=list)
+    #: Named lists of CIDR networks, e.g. ``archive: ["207.241.224.0/20"]``.
+    networks: dict[str, list[str]] = Field(default_factory=dict)
+    #: Named lists read from files: one CIDR per line, or a Google/OpenAI JSON range file.
+    #: Relative paths are resolved against the policy file's directory.
+    network_files: dict[str, str] = Field(default_factory=dict)
+    #: Declared agents that must come from a published network, e.g. ``Googlebot: google``.
+    #: From inside it they count as ``verified``; from outside, as ``automation`` with a high alert.
+    agent_networks: dict[str, str] = Field(default_factory=dict)
     honeypots: HoneypotConfig = Field(default_factory=HoneypotConfig)
     login: LoginConfig = Field(default_factory=LoginConfig)
     session: SessionConfig = Field(default_factory=SessionConfig)
@@ -292,6 +414,33 @@ class Config(_Strict):
             for rule in self.rules:
                 if rule.ja4 != ["*"]:
                     raise ValueError(f"rule {rule.name!r} matches on ja4, but the ja4 section is not enabled")
+        if self.session.country_header and self.trusted_proxy_hops < 1:
+            raise ValueError("session.country_header needs trusted_proxy_hops >= 1, or any client could forge it")
+        return self
+
+    @model_validator(mode="after")
+    def _network_names(self) -> Config:
+        name_re = re.compile(_NAME)
+        known = set(self.networks) | set(self.network_files)
+        for name in known:
+            if not name_re.match(name):
+                raise ValueError(f"invalid network list name {name!r}; use letters, digits, '_', '.' and '-'")
+        users = [(f"rule {r.name!r}", r.networks) for r in self.rules]
+        users += [(f"rate limit {r.name!r}", r.networks) for r in self.rate_limits]
+        for owner, selectors in users:
+            for sel in selectors:
+                name = sel.lstrip("!")
+                if name != "*" and name not in known:
+                    raise ValueError(f"{owner} uses network list {name!r}, which is not defined")
+        tokens = {t.lower() for t in self.declared_bot_tokens}
+        for agent, network in self.agent_networks.items():
+            if agent.lower() not in tokens:
+                raise ValueError(f"agent_networks: {agent!r} is not in declared_bot_tokens")
+            if network not in known:
+                raise ValueError(f"agent_networks: network list {network!r} for {agent!r} is not defined")
+        names = [r.name for r in self.rate_limits]
+        if len(names) != len(set(names)):
+            raise ValueError("rate_limits names must be unique")
         return self
 
 
@@ -304,4 +453,14 @@ def load_config(source: Union[str, Path, dict]) -> Config:
             data = yaml.safe_load(fh) or {}
     if not isinstance(data, dict):
         raise ValueError("configuration root must be a mapping")
+    files = data.get("network_files")
+    if not isinstance(source, dict) and isinstance(files, dict):
+        base = Path(source).resolve().parent
+        data = {
+            **data,
+            "network_files": {
+                name: str(base / path) if isinstance(path, str) and not Path(path).is_absolute() else path
+                for name, path in files.items()
+            },
+        }
     return Config.model_validate(data)

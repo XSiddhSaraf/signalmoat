@@ -22,7 +22,7 @@ export const POLICY = {
     },
   ],
   honeypots: { paths: ["/.env"], ban_seconds: 0 },
-  login: { paths: ["/login"], per_ip_threshold: 3, global_threshold: 1000 },
+  login: { paths: ["/login"], per_ip_threshold: 3, global_threshold: 1000, per_account_threshold: 3 },
   alerts: { sinks: [{ type: "log", min_severity: "low" }], cooldown_seconds: 0 },
 };
 

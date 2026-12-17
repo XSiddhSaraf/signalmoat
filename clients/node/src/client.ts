@@ -24,7 +24,7 @@ export interface Decision {
   agent: AgentIdentity;
   /** Client address as resolved by SignalMoat, or null if the decision is a fallback. */
   clientIp: string | null;
-  /** True when SignalMoat wants the response status reported (login monitoring). */
+  /** True when SignalMoat wants the response reported (scan, watch and sign-in monitoring). */
   reportResponse: boolean;
   /** True when no real decision was made (decision API unreachable or errored). */
   degraded: boolean;
@@ -47,6 +47,8 @@ export interface ReportInput {
   target: string;
   agent: string;
   status: number;
+  /** Value of the app's sign-in outcome header (e.g. "failure; user=<opaque id>"), if it set one. */
+  auth?: string | null;
 }
 
 export interface SignalMoatOptions {
@@ -66,6 +68,12 @@ export interface SignalMoatOptions {
   onError?: (error: unknown) => void;
   /** Custom fetch implementation (mainly for tests). */
   fetch?: typeof fetch;
+  /**
+   * Response header in which your app reports the outcome of a sign-in, e.g.
+   * `X-SignalMoat-Auth: failure; user=<opaque id>`. Must match `login.outcome_header`
+   * in the policy. Default "x-signalmoat-auth"; "" disables it.
+   */
+  outcomeHeader?: string;
 }
 
 const MIN_TOKEN_LENGTH = 16;
@@ -180,7 +188,7 @@ export class SignalMoatClient {
     }
   }
 
-  /** Report the app's response status (fire-and-forget; used for failed-login monitoring). */
+  /** Report the app's response (fire-and-forget; used for scan, watch and sign-in monitoring). */
   report(input: ReportInput): void {
     this.post("/v1/response", {
       client_ip: input.clientIp,
@@ -188,6 +196,7 @@ export class SignalMoatClient {
       target: input.target,
       agent: input.agent,
       status: input.status,
+      auth: input.auth ?? null,
     }).then(
       (response) => void response.arrayBuffer().catch(() => undefined),
       (error: unknown) => this.reportError(error),

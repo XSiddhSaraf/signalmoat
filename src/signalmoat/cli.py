@@ -12,6 +12,7 @@ from typing import Optional
 from . import __version__
 from .config import load_config
 from .engine import Engine
+from .networks import NetworkRegistry
 
 log = logging.getLogger("signalmoat")
 
@@ -68,10 +69,14 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if args.command == "check-config":
         try:
             cfg = load_config(args.path)
+            NetworkRegistry.from_config(cfg.networks, cfg.network_files)  # reads and checks network files
         except Exception as exc:
             print(f"invalid: {exc}", file=sys.stderr)
             return 1
-        print(f"ok: mode={cfg.mode}, {len(cfg.rules)} rules, {len(cfg.honeypots.paths)} honeypot paths")
+        print(
+            f"ok: mode={cfg.mode}, {len(cfg.rules)} rules, {len(cfg.rate_limits)} rate limits, "
+            f"{len(cfg.honeypots.paths)} honeypot paths, {len(cfg.watch)} watched actions"
+        )
         return 0
 
     try:

@@ -4,6 +4,40 @@ All notable changes to SignalMoat (called SentryCove up to 0.2.1) are recorded h
 Node package, the .NET package and the container image share one version
 number and are released together.
 
+## Unreleased
+
+### Added
+- **Rate limits** (`rate_limits`): per-path velocity limits keyed by IP, /24 or /48
+  network, session cookie or site-wide; alert, or answer 429 in enforce mode, with an
+  optional IP ban.
+- **Scan detection** (`scan`, on by default, alert only): many different not-found
+  paths from one IP or network in a short window; optional ban in enforce mode.
+- **Source networks**: named CIDR lists (`networks`, `network_files` with text or
+  Google/OpenAI JSON range files) usable in rules and rate limits, with `!name`
+  exclusions. `agent_networks` checks declared agents against their published
+  ranges: inside they are `verified`, outside they become `automation` and raise a
+  high `agent_impersonation` alert.
+- **Sign-in outcomes from the app** (`login.outcome_header`, default
+  `x-signalmoat-auth`): counts failures that are answered with 200 or 302, per
+  account across IPs (`login_account_targeted`), and raises a critical
+  `login_success_after_failures` alert. `login.success_statuses` for status-based success.
+- **Session fingerprint v2**: `session_tls_change` (same cookie and browser headers,
+  different JA4) and `session_country_change` (`session.country_header`).
+- **Sensitive-action watch** (`watch`): alert when MFA enrolment, device-code
+  approval, password reset or similar actions succeed.
+- **Per-path fail mode** (`fail_closed_paths`) and a critical `state_unavailable`
+  alert when the shared state store is down.
+- `StateBackend.get`. `check-config` also reads network files.
+- Node client: `outcomeHeader` option; the sign-in outcome header is forwarded to the decision API.
+
+### Changed
+- `Engine.on_response` accepts `auth_outcome`; `/v1/response` accepts `auth`.
+- With scan detection on (the default), the decision API asks the Node and .NET
+  middleware to report every response (`report_response: true`).
+- When a request cannot be screened, the decision API now always answers with a
+  decision (`block` with status 503 for fail-closed paths) instead of HTTP 503, so
+  the middleware's own `failOpen` can no longer override `fail_closed_paths`.
+
 ## 0.4.0
 
 ### Added

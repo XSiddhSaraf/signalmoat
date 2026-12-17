@@ -36,6 +36,32 @@ rules:
     action: monitor
     severity: low
 
+# Velocity limits (2026: sign-up floods, SMS pumping and resets spread over proxies).
+rate_limits:
+  - name: auth-flood
+    paths: ["/login", "/signup", "/api/auth/*"]
+    methods: [POST]
+    key: network
+    limit: 30
+    window_seconds: 60
+    action: block
+    severity: medium
+
+# Bursts of different not-found paths: scanners and AI attack agents.
+scan:
+  enabled: true
+  distinct_paths: 30
+  window_seconds: 60
+  ban_seconds: 0          # set e.g. 3600 to ban in enforce mode
+
+# Alert when a sensitive action succeeds (account takeover after vishing etc.).
+watch: []
+#  - name: mfa-device-added
+#    paths: ["/account/mfa/*"]
+
+# Refuse these paths (503) if SignalMoat itself cannot screen a request.
+fail_closed_paths: []
+
 honeypots:
   enabled: true
   # Paths your app never serves. Remove any your app really uses.
@@ -50,6 +76,8 @@ login:
   per_ip_threshold: 10
   global_threshold: 200
   window_seconds: 60
+  outcome_header: x-signalmoat-auth   # app may send "failure; user=<id>" / "success; user=<id>"
+  per_account_threshold: 5
 
 session:
   enabled: true

@@ -134,6 +134,21 @@ def test_claim_once_then_again_after_expiry(backend_factory):
     run(go())
 
 
+def test_get_reads_claimed_and_remembered_values(backend_factory):
+    async def go():
+        s = backend_factory()
+        assert await s.get("login:flag", "ip|198.51.100.7") is None
+        await s.claim("login:flag", "ip|198.51.100.7", 0.2)
+        await s.remember_first("session", "h2", "fingerprint", 5)
+        assert await s.get("login:flag", "ip|198.51.100.7") == "1"
+        assert await s.get("session", "h2") == "fingerprint"
+        await asyncio.sleep(0.35)
+        assert await s.get("login:flag", "ip|198.51.100.7") is None
+        await s.aclose()
+
+    run(go())
+
+
 def test_remember_first_never_overwrites(backend_factory):
     async def go():
         s = backend_factory()

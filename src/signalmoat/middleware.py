@@ -66,11 +66,12 @@ class SignalMoat:
             await self.app(scope, receive, send)
             return
         peer = scope["client"][0] if scope.get("client") else None
+        request = RequestInfo.from_scope(scope)
         try:
-            verdict = await self.engine.inspect(RequestInfo.from_scope(scope), peer)
+            verdict = await self.engine.inspect(request, peer)
         except Exception:
             log.exception("signalmoat inspection failed")
-            if self.config.fail_open:
+            if self.engine.fail_open_for(request.path):
                 state = scope.setdefault("state", {})
                 state["signalmoat"] = AgentIdentity("unclassified", None, "inspection failed")
                 state["signalmoat_client_ip"] = None
@@ -86,22 +87,36 @@ class SignalMoat:
         state = scope.setdefault("state", {})
         state["signalmoat"] = verdict.identity
         state["signalmoat_client_ip"] = verdict.client_ip
-        if not verdict.watch_response:
+        outcome_header = self.config.login.outcome_header.encode("latin-1")
+        if not verdict.watch_response and not outcome_header:
             await self.app(scope, receive, send)
             return
 
         async def send_wrapper(message: Message) -> None:
             if message["type"] == "http.response.start":
-                try:
-                    await self.engine.on_response(
-                        client_ip=verdict.client_ip,
-                        method=verdict.request.method,
-                        path=verdict.request.path,
-                        agent=verdict.identity.label,
-                        status=int(message["status"]),
-                    )
-                except Exception:
-                    log.exception("signalmoat login monitoring failed")
+                auth: Optional[str] = None
+                if outcome_header:
+                    # The app's sign-in outcome header is for SignalMoat only: take it out of the response.
+                    kept = []
+                    for name, value in message.get("headers", []):
+                        if bytes(name).lower() == outcome_header:
+                            auth = bytes(value).decode("latin-1")
+                        else:
+                            kept.append((name, value))
+                    if auth is not None:
+                        message = {**message, "headers": kept}
+                if verdict.watch_response or auth is not None:
+                    try:
+                        await self.engine.on_response(
+                            client_ip=verdict.client_ip,
+                            method=verdict.request.method,
+                            path=verdict.request.path,
+                            agent=verdict.identity.label,
+                            status=int(message["status"]),
+                            auth_outcome=auth,
+                        )
+                    except Exception:
+                        log.exception("signalmoat response monitoring failed")
             await send(message)
 
         await self.app(scope, receive, send_wrapper)
@@ -116,11 +131,12 @@ class SignalMoat:
             return
         peer = scope["client"][0] if scope.get("client") else None
         state = scope.setdefault("state", {})
+        request = RequestInfo.from_scope(scope)
         try:
-            verdict = await self.engine.inspect(RequestInfo.from_scope(scope), peer)
+            verdict = await self.engine.inspect(request, peer)
         except Exception:
             log.exception("signalmoat inspection failed (websocket)")
-            if not self.config.fail_open:
+            if not self.engine.fail_open_for(request.path):
                 await _reject_websocket(receive, send, 503)
                 return
             state["signalmoat"] = AgentIdentity("unclassified", None, "inspection failed")

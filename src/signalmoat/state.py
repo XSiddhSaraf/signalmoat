@@ -39,6 +39,11 @@ NS_LOGIN_GLOBAL = "login:all"
 NS_SESSION = "session"
 NS_NONCE = "nonce"
 NS_ALERT = "alert"
+NS_LOGIN_ACCOUNT = "login:acct"
+NS_LOGIN_FLAG = "login:flag"
+NS_SCAN = "scan"
+NS_SCAN_SEEN = "scan:seen"
+NS_RATE = "rl"
 
 _READABLE_KEY = re.compile(r"^[A-Za-z0-9.:_\-\[\]|]{1,128}$")
 
@@ -66,6 +71,9 @@ class StateBackend(Protocol):
         Returns the value that was already stored, or None if ``value`` was just stored.
         The first value always wins: a later caller can never overwrite it.
         """
+
+    async def get(self, namespace: str, key: str) -> Optional[str]:
+        """The value stored for ``key`` by :meth:`claim` or :meth:`remember_first`, if any."""
 
     async def aclose(self) -> None: ...
 
@@ -115,6 +123,15 @@ class MemoryState:
             return str(known)
         cache.set(key, value, ttl_seconds=ttl_seconds)
         return None
+
+    async def get(self, namespace: str, key: str) -> Optional[str]:
+        cache = self._caches.get(namespace)
+        if cache is None:
+            return None
+        value = cache.get(key)
+        if value is None:
+            return None
+        return "1" if value is True else str(value)
 
     async def aclose(self) -> None:
         return None
@@ -234,6 +251,12 @@ class RedisState:
         if known is None:
             return None
         return known.decode("utf-8") if isinstance(known, bytes) else str(known)
+
+    async def get(self, namespace: str, key: str) -> Optional[str]:
+        value = await self._call(self._redis.get(self.key(namespace, key)))
+        if value is None:
+            return None
+        return value.decode("utf-8") if isinstance(value, bytes) else str(value)
 
     async def ping(self) -> bool:
         return bool(await self._call(self._redis.ping()))
