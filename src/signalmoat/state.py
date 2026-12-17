@@ -276,8 +276,8 @@ def build_state(cfg: StateConfig, max_keys: int) -> StateBackend:
         raise ValueError(f"{cfg.redis_url_env} must start with redis://, rediss:// or unix://")
     try:
         import redis.asyncio as redis_asyncio
+        from redis.asyncio.retry import Retry
         from redis.backoff import NoBackoff
-        from redis.retry import Retry
     except ImportError:
         raise ValueError(
             'state.backend is redis but the redis package is missing: pip install "signalmoat[redis]"'

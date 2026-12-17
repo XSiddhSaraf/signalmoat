@@ -26,8 +26,8 @@ from signalmoat.state import NS_NONCE, MemoryState, RedisState, StateUnavailable
 from .conftest import AGENT_ORIGIN, FakeFetcher, RecordingDispatcher, make_key, sign_headers
 
 redis_asyncio = pytest.importorskip("redis.asyncio")
+from redis.asyncio.retry import Retry  # noqa: E402
 from redis.backoff import NoBackoff  # noqa: E402
-from redis.retry import Retry  # noqa: E402
 
 
 def _free_port() -> int:

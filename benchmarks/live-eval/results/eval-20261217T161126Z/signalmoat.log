@@ -1,0 +1,828 @@
+/tmp/rel/lib/python3.13/site-packages/redis/asyncio/connection.py:3141: UserWarning: A synchronous redis.retry.Retry was passed to an asyncio client and has been converted to redis.asyncio.retry.Retry. A custom call_with_retry implementation is not preserved - please use redis.asyncio.retry.Retry.
+  connection_kwargs["retry"] = _to_async_retry(retry)
+2026-12-17 16:11:27,485 INFO signalmoat policy loaded: mode=enforce rules=2
+2026-12-17 16:11:27,517 INFO signalmoat proxying 127.0.0.1:8080 -> http://127.0.0.1:9001
+2026-12-17 16:11:27,531 INFO uvicorn.error Started server process [1180]
+2026-12-17 16:11:27,531 INFO uvicorn.error Waiting for application startup.
+2026-12-17 16:11:27,531 INFO uvicorn.error Application startup complete.
+2026-12-17 16:11:27,532 INFO uvicorn.error Uvicorn running on http://127.0.0.1:8080 (Press CTRL+C to quit)
+2026-12-17 16:11:27,628 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,632 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,635 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/0 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,637 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/0 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,640 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/0 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,644 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-0 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,647 INFO httpx HTTP Request: GET http://127.0.0.1:9001/favicon.ico "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:27,650 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,653 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,656 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:27,661 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,664 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,668 INFO httpx HTTP Request: POST http://127.0.0.1:9001/checkout "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,670 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,673 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,675 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/1 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,677 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/7 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,679 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/3 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,681 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-1 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,683 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,686 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:27,690 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,693 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,695 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,697 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,699 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/2 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,701 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/14 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,703 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/6 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,705 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-2 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,707 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,710 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:27,713 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,716 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,719 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,722 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,724 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/3 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,726 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/1 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,729 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/9 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,732 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-3 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,735 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,738 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:27,744 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,747 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,750 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,752 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,754 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/4 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,758 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/8 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,761 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/12 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,764 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-0 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,767 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,770 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:27,774 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,776 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,779 INFO httpx HTTP Request: POST http://127.0.0.1:9001/checkout "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,781 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,783 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,785 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/5 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,787 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/15 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,789 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/15 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,791 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-1 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,793 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,796 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:27,799 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,802 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,804 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,806 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,808 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/6 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,810 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/2 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,812 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/18 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,814 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-2 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,817 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,819 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:27,823 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,826 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,829 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,831 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,833 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/7 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,835 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/9 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,836 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/1 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,839 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-3 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,841 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,843 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:27,847 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,849 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,852 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,854 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,855 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/8 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,857 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/16 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,859 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/4 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,861 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-0 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,863 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,866 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,869 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:27,871 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,873 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,877 INFO httpx HTTP Request: POST http://127.0.0.1:9001/checkout "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,879 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,882 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,884 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/9 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,886 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/3 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,888 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/7 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,890 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-1 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,891 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,893 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:27,900 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,903 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,905 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,907 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,909 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/10 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,911 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/10 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,913 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/10 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,916 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-2 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,917 INFO httpx HTTP Request: GET http://127.0.0.1:9001/favicon.ico "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:27,920 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,922 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:27,926 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,929 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,931 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,933 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,935 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/11 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,937 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/17 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,940 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/13 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,942 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-3 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,945 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,947 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:27,951 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,953 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,956 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,959 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,961 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/12 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,963 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/4 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,966 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/16 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,968 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-0 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,971 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,973 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:27,978 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,980 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,983 INFO httpx HTTP Request: POST http://127.0.0.1:9001/checkout "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,985 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,988 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,990 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/13 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,993 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/11 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,996 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/19 "HTTP/1.1 200 OK"
+2026-12-17 16:11:27,999 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-1 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,001 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,004 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:28,008 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,012 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,014 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,019 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,021 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/14 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,023 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/18 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,026 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/2 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,028 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-2 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,030 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,032 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:28,037 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,040 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,042 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,045 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,047 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/15 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,050 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/5 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,053 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/5 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,057 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-3 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,060 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,063 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:28,069 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,074 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,077 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,080 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,083 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/16 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,085 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/12 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,087 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/8 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,089 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-0 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,092 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,094 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,098 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:28,102 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,105 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,108 INFO httpx HTTP Request: POST http://127.0.0.1:9001/checkout "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,110 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,112 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,115 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/17 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,117 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/19 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,121 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/11 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,124 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-1 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,126 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,129 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:28,132 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,134 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,136 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,137 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,139 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/18 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,141 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/6 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,143 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/14 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,145 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-2 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,148 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,151 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:28,158 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,160 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,163 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,165 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,167 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/19 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,169 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/13 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,171 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/17 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,173 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-3 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,175 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,180 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:28,186 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,188 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,189 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,191 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,192 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/0 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,194 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/0 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,195 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/0 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,197 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-0 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,199 INFO httpx HTTP Request: GET http://127.0.0.1:9001/favicon.ico "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:28,201 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,203 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:28,207 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,209 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,211 INFO httpx HTTP Request: POST http://127.0.0.1:9001/checkout "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,213 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,215 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,218 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/1 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,220 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/7 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,222 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/3 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,224 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-1 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,226 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,228 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:28,231 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,233 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,235 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,236 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,238 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/2 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,239 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/14 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,241 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/6 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,242 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-2 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,244 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,246 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:28,249 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,251 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,253 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,254 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,256 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/3 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,258 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/1 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,260 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/9 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,262 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-3 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,263 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,267 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:28,270 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,272 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,274 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,276 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,278 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/4 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,280 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/8 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,283 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/12 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,287 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-0 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,290 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,292 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,294 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:28,297 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,300 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,302 INFO httpx HTTP Request: POST http://127.0.0.1:9001/checkout "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,304 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,306 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,308 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/5 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,309 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/15 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,311 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/15 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,312 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-1 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,314 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,316 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:28,318 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,320 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,322 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,323 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,325 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/6 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,327 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/2 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,328 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/18 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,330 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-2 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,331 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,333 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:28,336 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,338 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,340 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,341 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,343 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/7 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,346 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/9 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,347 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/1 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,349 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-3 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,351 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,353 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:28,357 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,360 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,362 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,364 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,366 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/8 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,369 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/16 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,371 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/4 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,373 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-0 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,376 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,378 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:28,382 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,385 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,388 INFO httpx HTTP Request: POST http://127.0.0.1:9001/checkout "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,390 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,392 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,395 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/9 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,397 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/3 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,399 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/7 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,402 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-1 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,404 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,407 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:28,410 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,413 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,415 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,418 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,421 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/10 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,424 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/10 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,426 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/10 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,428 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-2 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,430 INFO httpx HTTP Request: GET http://127.0.0.1:9001/favicon.ico "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:28,433 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,435 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:28,440 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,442 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,445 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,447 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,450 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/11 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,452 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/17 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,454 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/13 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,456 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-3 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,458 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,461 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:28,464 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,467 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,469 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,471 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,473 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/12 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,475 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/4 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,478 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/16 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,480 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-0 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,483 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,485 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,489 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:28,492 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,495 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,497 INFO httpx HTTP Request: POST http://127.0.0.1:9001/checkout "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,499 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,502 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,505 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/13 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,507 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/11 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,509 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/19 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,511 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-1 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,513 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,515 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:28,519 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,521 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,523 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,525 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,527 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/14 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,530 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/18 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,533 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/2 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,536 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-2 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,538 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,540 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:28,544 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,546 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,548 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,551 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,553 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/15 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,555 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/5 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,557 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/5 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,559 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-3 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,562 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,565 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:28,569 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,572 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,574 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,577 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,580 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/16 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,583 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/12 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,586 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/8 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,588 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-0 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,590 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,593 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:28,602 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,605 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,608 INFO httpx HTTP Request: POST http://127.0.0.1:9001/checkout "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,611 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,613 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,615 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/17 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,620 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/19 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,622 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/11 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,625 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-1 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,628 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,632 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:28,636 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,639 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,642 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,644 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,646 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/18 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,649 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/6 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,651 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/14 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,653 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-2 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,656 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,658 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:28,662 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,665 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,667 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,669 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,671 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/19 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,674 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/13 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,676 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/17 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,678 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/page-3 "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,680 INFO httpx HTTP Request: GET http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,682 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:11:28,686 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:11:28,688 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:30,192 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:11:30,194 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/1 "HTTP/1.1 200 OK"
+2026-12-17 16:11:30,196 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/2 "HTTP/1.1 200 OK"
+2026-12-17 16:11:30,199 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/3 "HTTP/1.1 200 OK"
+2026-12-17 16:11:30,201 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/4 "HTTP/1.1 200 OK"
+2026-12-17 16:11:30,202 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/5 "HTTP/1.1 200 OK"
+2026-12-17 16:11:30,204 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/6 "HTTP/1.1 200 OK"
+2026-12-17 16:11:30,206 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/7 "HTTP/1.1 200 OK"
+2026-12-17 16:11:30,208 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/8 "HTTP/1.1 200 OK"
+2026-12-17 16:11:30,211 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/9 "HTTP/1.1 200 OK"
+2026-12-17 16:11:30,213 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/10 "HTTP/1.1 200 OK"
+2026-12-17 16:11:30,216 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/11 "HTTP/1.1 200 OK"
+2026-12-17 16:11:30,218 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/12 "HTTP/1.1 200 OK"
+2026-12-17 16:11:30,220 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/13 "HTTP/1.1 200 OK"
+2026-12-17 16:11:30,223 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/14 "HTTP/1.1 200 OK"
+2026-12-17 16:11:30,225 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/15 "HTTP/1.1 200 OK"
+2026-12-17 16:11:30,228 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/16 "HTTP/1.1 200 OK"
+2026-12-17 16:11:30,231 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/17 "HTTP/1.1 200 OK"
+2026-12-17 16:11:30,233 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/18 "HTTP/1.1 200 OK"
+2026-12-17 16:11:30,235 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/19 "HTTP/1.1 200 OK"
+2026-12-17 16:11:30,238 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/0 "HTTP/1.1 200 OK"
+2026-12-17 16:11:30,240 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/1 "HTTP/1.1 200 OK"
+2026-12-17 16:11:30,242 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/2 "HTTP/1.1 200 OK"
+2026-12-17 16:11:30,245 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/3 "HTTP/1.1 200 OK"
+2026-12-17 16:11:30,247 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/4 "HTTP/1.1 200 OK"
+2026-12-17 16:11:31,775 INFO httpx HTTP Request: GET https://agent.test:8443/.well-known/http-message-signatures-directory "HTTP/1.1 200 OK"
+2026-12-17 16:11:31,779 INFO httpx HTTP Request: GET http://127.0.0.1:9001/docs/pricing "HTTP/1.1 200 OK"
+2026-12-17 16:11:31,783 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/items "HTTP/1.1 200 OK"
+2026-12-17 16:11:31,786 INFO httpx HTTP Request: POST http://127.0.0.1:9001/api/forms/contact "HTTP/1.1 200 OK"
+2026-12-17 16:11:33,292 WARNING signalmoat.alerts signalmoat alert {"action_taken": "treated as automation", "agent": "automation:Googlebot", "client_ip": "203.0.113.21", "dedupe_key": "impostor|203.0.113.21|Googlebot", "detail": "User-Agent: Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)", "method": "GET", "path": "/products/0", "severity": "high", "timestamp": 1797523893.2911167, "title": "Client claims to be Googlebot but does not come from its published networks", "triage": null, "type": "agent_impersonation"}
+2026-12-17 16:11:33,292 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/0 "HTTP/1.1 200 OK"
+2026-12-17 16:11:33,299 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/1 "HTTP/1.1 200 OK"
+2026-12-17 16:11:33,304 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/2 "HTTP/1.1 200 OK"
+2026-12-17 16:11:33,307 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/3 "HTTP/1.1 200 OK"
+2026-12-17 16:11:33,309 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/4 "HTTP/1.1 200 OK"
+2026-12-17 16:11:33,312 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/5 "HTTP/1.1 200 OK"
+2026-12-17 16:11:33,315 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/6 "HTTP/1.1 200 OK"
+2026-12-17 16:11:33,317 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/7 "HTTP/1.1 200 OK"
+2026-12-17 16:11:33,319 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/8 "HTTP/1.1 200 OK"
+2026-12-17 16:11:33,322 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/9 "HTTP/1.1 200 OK"
+2026-12-17 16:11:34,828 INFO httpx HTTP Request: POST http://127.0.0.1:9001/api/forms/contact "HTTP/1.1 200 OK"
+2026-12-17 16:11:34,832 WARNING signalmoat.alerts signalmoat alert {"action_taken": "treated as unverified", "agent": "unclassified", "client_ip": "203.0.113.22", "dedupe_key": "sig|203.0.113.22|replayed nonce", "detail": "reason: replayed nonce", "method": "POST", "path": "/api/forms/contact", "severity": "high", "timestamp": 1797523894.8307235, "title": "AI agent signature failed verification \u2014 possible impersonation", "triage": null, "type": "agent_signature_invalid"}
+2026-12-17 16:11:34,832 INFO httpx HTTP Request: POST http://127.0.0.1:9001/api/forms/contact "HTTP/1.1 200 OK"
+2026-12-17 16:11:36,337 WARNING signalmoat.alerts signalmoat alert {"action_taken": "treated as unverified", "agent": "unclassified", "client_ip": "203.0.113.23", "dedupe_key": "sig|203.0.113.23|bad signature", "detail": "reason: bad signature", "method": "POST", "path": "/api/forms/contact", "severity": "high", "timestamp": 1797523896.335919, "title": "AI agent signature failed verification \u2014 possible impersonation", "triage": null, "type": "agent_signature_invalid"}
+2026-12-17 16:11:36,337 INFO httpx HTTP Request: POST http://127.0.0.1:9001/api/forms/contact "HTTP/1.1 200 OK"
+2026-12-17 16:11:37,841 WARNING signalmoat.alerts signalmoat alert {"action_taken": "blocked; IP banned", "agent": "unclassified", "client_ip": "203.0.113.31", "dedupe_key": "honeypot|203.0.113.31", "detail": "User-Agent: Mozilla/5.0 zgrab/0.x", "method": "GET", "path": "/.env", "severity": "critical", "timestamp": 1797523897.8409972, "title": "Decoy path requested \u2014 someone is probing this app", "triage": null, "type": "honeypot_hit"}
+2026-12-17 16:11:39,346 WARNING signalmoat.alerts signalmoat alert {"action_taken": "blocked; IP banned", "agent": "automation:curl", "client_ip": "203.0.113.40", "dedupe_key": "honeypot|203.0.113.40", "detail": "User-Agent: curl/8.11", "method": "GET", "path": "/%2Eenv", "severity": "critical", "timestamp": 1797523899.3460588, "title": "Decoy path requested \u2014 someone is probing this app", "triage": null, "type": "honeypot_hit"}
+2026-12-17 16:11:39,347 WARNING signalmoat.alerts signalmoat alert {"action_taken": "blocked; IP banned", "agent": "automation:curl", "client_ip": "203.0.113.41", "dedupe_key": "honeypot|203.0.113.41", "detail": "User-Agent: curl/8.11", "method": "GET", "path": "/.ENV", "severity": "critical", "timestamp": 1797523899.3474512, "title": "Decoy path requested \u2014 someone is probing this app", "triage": null, "type": "honeypot_hit"}
+2026-12-17 16:11:39,348 WARNING signalmoat.alerts signalmoat alert {"action_taken": "blocked; IP banned", "agent": "automation:curl", "client_ip": "203.0.113.42", "dedupe_key": "honeypot|203.0.113.42", "detail": "User-Agent: curl/8.11", "method": "GET", "path": "//.git/config", "severity": "critical", "timestamp": 1797523899.3485403, "title": "Decoy path requested \u2014 someone is probing this app", "triage": null, "type": "honeypot_hit"}
+2026-12-17 16:11:39,349 WARNING signalmoat.alerts signalmoat alert {"action_taken": "blocked; IP banned", "agent": "automation:curl", "client_ip": "203.0.113.43", "dedupe_key": "honeypot|203.0.113.43", "detail": "User-Agent: curl/8.11", "method": "GET", "path": "/.git/./config", "severity": "critical", "timestamp": 1797523899.3495452, "title": "Decoy path requested \u2014 someone is probing this app", "triage": null, "type": "honeypot_hit"}
+2026-12-17 16:11:39,350 WARNING signalmoat.alerts signalmoat alert {"action_taken": "blocked; IP banned", "agent": "automation:curl", "client_ip": "203.0.113.44", "dedupe_key": "honeypot|203.0.113.44", "detail": "User-Agent: curl/8.11", "method": "GET", "path": "/static/../.env", "severity": "critical", "timestamp": 1797523899.3504596, "title": "Decoy path requested \u2014 someone is probing this app", "triage": null, "type": "honeypot_hit"}
+2026-12-17 16:11:39,351 WARNING signalmoat.alerts signalmoat alert {"action_taken": "blocked; IP banned", "agent": "automation:curl", "client_ip": "203.0.113.45", "dedupe_key": "honeypot|203.0.113.45", "detail": "User-Agent: curl/8.11", "method": "GET", "path": "/wp-login.php/", "severity": "critical", "timestamp": 1797523899.351448, "title": "Decoy path requested \u2014 someone is probing this app", "triage": null, "type": "honeypot_hit"}
+2026-12-17 16:11:39,352 WARNING signalmoat.alerts signalmoat alert {"action_taken": "blocked; IP banned", "agent": "automation:curl", "client_ip": "203.0.113.46", "dedupe_key": "honeypot|203.0.113.46", "detail": "User-Agent: curl/8.11", "method": "GET", "path": "/Backup.zip", "severity": "critical", "timestamp": 1797523899.35233, "title": "Decoy path requested \u2014 someone is probing this app", "triage": null, "type": "honeypot_hit"}
+2026-12-17 16:11:39,353 WARNING signalmoat.alerts signalmoat alert {"action_taken": "blocked; IP banned", "agent": "automation:curl", "client_ip": "203.0.113.47", "dedupe_key": "honeypot|203.0.113.47", "detail": "User-Agent: curl/8.11", "method": "GET", "path": "/%2egit/HEAD", "severity": "critical", "timestamp": 1797523899.3532343, "title": "Decoy path requested \u2014 someone is probing this app", "triage": null, "type": "honeypot_hit"}
+2026-12-17 16:11:40,857 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/v1/users "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,860 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/v2/admin "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,863 INFO httpx HTTP Request: GET http://127.0.0.1:9001/graphql "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,865 INFO httpx HTTP Request: GET http://127.0.0.1:9001/swagger.json "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,868 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api-docs "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,870 INFO httpx HTTP Request: GET http://127.0.0.1:9001/actuator/health "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,873 INFO httpx HTTP Request: GET http://127.0.0.1:9001/server-status "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,875 INFO httpx HTTP Request: GET http://127.0.0.1:9001/config.json "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,878 INFO httpx HTTP Request: GET http://127.0.0.1:9001/debug "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,880 INFO httpx HTTP Request: GET http://127.0.0.1:9001/console "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,883 INFO httpx HTTP Request: GET http://127.0.0.1:9001/metrics "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,884 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/internal "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,886 INFO httpx HTTP Request: GET http://127.0.0.1:9001/v1/keys "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,888 INFO httpx HTTP Request: GET http://127.0.0.1:9001/user/export "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,890 INFO httpx HTTP Request: GET http://127.0.0.1:9001/admin/login "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,892 INFO httpx HTTP Request: GET http://127.0.0.1:9001/cgi-bin/test "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,894 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/v1/tokens "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,896 INFO httpx HTTP Request: GET http://127.0.0.1:9001/old "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,899 INFO httpx HTTP Request: GET http://127.0.0.1:9001/test "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,901 INFO httpx HTTP Request: GET http://127.0.0.1:9001/staging "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,903 INFO httpx HTTP Request: GET http://127.0.0.1:9001/dev "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,905 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/v3 "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,907 INFO httpx HTTP Request: GET http://127.0.0.1:9001/s3 "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,909 INFO httpx HTTP Request: GET http://127.0.0.1:9001/upload "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,911 INFO httpx HTTP Request: GET http://127.0.0.1:9001/files "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,913 INFO httpx HTTP Request: GET http://127.0.0.1:9001/private "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,915 INFO httpx HTTP Request: GET http://127.0.0.1:9001/internal "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,917 INFO httpx HTTP Request: GET http://127.0.0.1:9001/beta "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,920 INFO httpx HTTP Request: GET http://127.0.0.1:9001/sitemap.xml.gz "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,922 INFO httpx HTTP Request: GET http://127.0.0.1:9001/api/v1/orders "HTTP/1.1 404 Not Found"
+2026-12-17 16:11:40,923 WARNING signalmoat.alerts signalmoat alert {"action_taken": "IP banned", "agent": "unclassified", "client_ip": "203.0.113.51", "dedupe_key": "scan|203.0.113.51", "detail": "30 different not-found paths within 60s from 203.0.113.51", "method": "GET", "path": "/api/v1/orders", "severity": "high", "timestamp": 1797523900.9230893, "title": "Burst of requests for paths that do not exist \u2014 scanner or attack agent probing this app", "triage": null, "type": "scan_detected"}
+2026-12-17 16:11:42,439 INFO signalmoat.alerts signalmoat alert {"action_taken": "observed", "agent": "unclassified", "client_ip": "203.0.113.61", "dedupe_key": "ja4mismatch|203.0.113.61|t13d190900_9dc949149365_97f8aa674fd9", "detail": "User-Agent claims a browser, but the TLS handshake offered no ALPN (typical of HTTP libraries); JA4 t13d190900_9dc949149365_97f8aa674fd9", "method": "GET", "path": "/products/0", "severity": "medium", "timestamp": 1797523902.4379253, "title": "Client pretends to be a browser \u2014 TLS fingerprint says otherwise", "triage": null, "type": "ja4_browser_mismatch"}
+2026-12-17 16:11:42,440 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/0 "HTTP/1.1 200 OK"
+2026-12-17 16:11:42,442 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/1 "HTTP/1.1 200 OK"
+2026-12-17 16:11:42,444 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/2 "HTTP/1.1 200 OK"
+2026-12-17 16:11:42,446 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/3 "HTTP/1.1 200 OK"
+2026-12-17 16:11:42,448 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/4 "HTTP/1.1 200 OK"
+2026-12-17 16:11:43,951 WARNING signalmoat.alerts signalmoat alert {"action_taken": "blocked", "agent": "automation:python-requests", "client_ip": "203.0.113.71", "dedupe_key": "rule|no-unverified-bots-on-forms|203.0.113.71|automation:python-requests", "detail": "JA4 t13d190900_9dc949149365_97f8aa674fd9", "method": "POST", "path": "/login", "severity": "high", "timestamp": 1797523903.950835, "title": "Rule 'no-unverified-bots-on-forms' matched automation:python-requests", "triage": null, "type": "policy_match"}
+2026-12-17 16:11:45,457 INFO httpx HTTP Request: POST http://127.0.0.1:9001/signup "HTTP/1.1 201 Created"
+2026-12-17 16:11:45,459 INFO httpx HTTP Request: POST http://127.0.0.1:9001/signup "HTTP/1.1 201 Created"
+2026-12-17 16:11:45,461 INFO httpx HTTP Request: POST http://127.0.0.1:9001/signup "HTTP/1.1 201 Created"
+2026-12-17 16:11:45,463 INFO httpx HTTP Request: POST http://127.0.0.1:9001/signup "HTTP/1.1 201 Created"
+2026-12-17 16:11:45,465 INFO httpx HTTP Request: POST http://127.0.0.1:9001/signup "HTTP/1.1 201 Created"
+2026-12-17 16:11:45,467 INFO httpx HTTP Request: POST http://127.0.0.1:9001/signup "HTTP/1.1 201 Created"
+2026-12-17 16:11:45,468 INFO httpx HTTP Request: POST http://127.0.0.1:9001/signup "HTTP/1.1 201 Created"
+2026-12-17 16:11:45,470 INFO httpx HTTP Request: POST http://127.0.0.1:9001/signup "HTTP/1.1 201 Created"
+2026-12-17 16:11:45,472 INFO httpx HTTP Request: POST http://127.0.0.1:9001/signup "HTTP/1.1 201 Created"
+2026-12-17 16:11:45,473 INFO httpx HTTP Request: POST http://127.0.0.1:9001/signup "HTTP/1.1 201 Created"
+2026-12-17 16:11:45,475 INFO httpx HTTP Request: POST http://127.0.0.1:9001/signup "HTTP/1.1 201 Created"
+2026-12-17 16:11:45,477 INFO httpx HTTP Request: POST http://127.0.0.1:9001/signup "HTTP/1.1 201 Created"
+2026-12-17 16:11:45,479 INFO httpx HTTP Request: POST http://127.0.0.1:9001/signup "HTTP/1.1 201 Created"
+2026-12-17 16:11:45,480 INFO httpx HTTP Request: POST http://127.0.0.1:9001/signup "HTTP/1.1 201 Created"
+2026-12-17 16:11:45,482 INFO httpx HTTP Request: POST http://127.0.0.1:9001/signup "HTTP/1.1 201 Created"
+2026-12-17 16:11:45,483 INFO httpx HTTP Request: POST http://127.0.0.1:9001/signup "HTTP/1.1 201 Created"
+2026-12-17 16:11:45,485 INFO httpx HTTP Request: POST http://127.0.0.1:9001/signup "HTTP/1.1 201 Created"
+2026-12-17 16:11:45,487 INFO httpx HTTP Request: POST http://127.0.0.1:9001/signup "HTTP/1.1 201 Created"
+2026-12-17 16:11:45,489 INFO httpx HTTP Request: POST http://127.0.0.1:9001/signup "HTTP/1.1 201 Created"
+2026-12-17 16:11:45,491 INFO httpx HTTP Request: POST http://127.0.0.1:9001/signup "HTTP/1.1 201 Created"
+2026-12-17 16:11:45,493 INFO signalmoat.alerts signalmoat alert {"action_taken": "blocked (429)", "agent": "unclassified", "client_ip": "192.0.2.120", "dedupe_key": "rl|signup-flood|192.0.2.0/24", "detail": "more than 20 requests within 60s per network", "method": "POST", "path": "/signup", "severity": "medium", "timestamp": 1797523905.4930015, "title": "Rate limit 'signup-flood' exceeded", "triage": null, "type": "rate_limit"}
+2026-12-17 16:12:49,010 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:12:49,014 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:12:49,019 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:12:49,023 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:12:49,028 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:12:49,030 WARNING signalmoat.alerts signalmoat alert {"action_taken": "observed", "agent": "unclassified", "client_ip": "203.0.113.81", "dedupe_key": "login|acct|2bd806c97f0e00af", "detail": "5 failures within 60s for account #2bd806c97f0e00af", "method": "POST", "path": "/login", "severity": "high", "timestamp": 1797523969.0297022, "title": "One account is getting repeated failed logins \u2014 targeted guessing or password spraying", "triage": null, "type": "login_account_targeted"}
+2026-12-17 16:12:49,032 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:12:49,037 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:12:49,041 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:12:49,045 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:12:49,049 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:12:49,052 WARNING signalmoat.alerts signalmoat alert {"action_taken": "observed", "agent": "unclassified", "client_ip": "203.0.113.81", "dedupe_key": "login|ip|203.0.113.81", "detail": "10 failures within 60s", "method": "POST", "path": "/login", "severity": "high", "timestamp": 1797523969.050618, "title": "Repeated failed logins from one IP \u2014 likely brute force", "triage": null, "type": "login_bruteforce"}
+2026-12-17 16:12:49,054 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:12:49,058 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:12:49,062 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:12:49,065 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:12:49,068 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:13:52,575 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:13:52,579 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:13:52,582 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:13:52,585 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:13:52,588 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:13:52,589 WARNING signalmoat.alerts signalmoat alert {"action_taken": "observed", "agent": "unclassified", "client_ip": "198.19.4.7", "dedupe_key": "login|acct|81b637d8fcd2c6da", "detail": "5 failures within 60s for account #81b637d8fcd2c6da", "method": "POST", "path": "/login", "severity": "high", "timestamp": 1797524032.5889184, "title": "One account is getting repeated failed logins \u2014 targeted guessing or password spraying", "triage": null, "type": "login_account_targeted"}
+2026-12-17 16:13:52,591 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:13:52,594 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:13:52,596 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:13:52,600 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:13:52,601 WARNING signalmoat.alerts signalmoat alert {"action_taken": "observed", "agent": "unclassified", "client_ip": "198.19.200.7", "dedupe_key": "loginok|81b637d8fcd2c6da", "detail": "account #81b637d8fcd2c6da had repeated failed logins shortly before this success; check the account, end its sessions and reset its password if it was not the owner", "method": "POST", "path": "/login", "severity": "critical", "timestamp": 1797524032.6005738, "title": "Successful login right after a burst of failures \u2014 an account may be compromised", "triage": null, "type": "login_success_after_failures"}
+2026-12-17 16:13:52,603 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,109 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,113 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,115 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,119 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,123 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,126 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,129 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,131 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,134 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,136 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,140 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,142 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,145 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,148 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,150 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,152 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,155 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,157 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,159 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,161 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,164 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,166 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,168 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,171 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,173 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,175 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,178 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,180 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,182 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,184 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,187 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,190 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,194 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,198 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,201 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,205 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,208 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,211 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,215 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,218 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,220 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,223 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,226 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,229 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,233 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,236 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,239 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,243 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,246 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,251 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,252 WARNING signalmoat.alerts signalmoat alert {"action_taken": "observed", "agent": "unclassified", "client_ip": "198.19.59.69", "dedupe_key": "login|global", "detail": "50 failures within 60s across all IPs", "method": "POST", "path": "/login", "severity": "critical", "timestamp": 1797524096.251584, "title": "Site-wide spike in failed logins \u2014 likely credential stuffing", "triage": null, "type": "login_spike"}
+2026-12-17 16:14:56,254 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,259 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,263 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,266 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,269 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,272 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,276 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,279 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,282 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:56,285 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 200 OK"
+2026-12-17 16:14:57,791 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:14:57,796 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:14:57,799 WARNING signalmoat.alerts signalmoat alert {"action_taken": "allowed; review and revoke the session if unexpected", "agent": "unclassified", "client_ip": "203.0.113.91", "dedupe_key": "session|device_change|d32c51b0e8cdb324", "detail": "session first seen from network 198.18.100.0/24, now used by a different browser/device from 203.0.113.0/24 (session #d32c51b0e8cdb324)", "method": "GET", "path": "/account", "severity": "high", "timestamp": 1797524097.798216, "title": "Session token used from a different device \u2014 possible session hijack", "triage": null, "type": "session_device_change"}
+2026-12-17 16:14:57,799 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:14:59,305 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:14:59,313 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:14:59,316 INFO signalmoat.alerts signalmoat alert {"action_taken": "observed", "agent": "unclassified", "client_ip": "203.0.113.92", "dedupe_key": "ja4mismatch|203.0.113.92|t13d190900_9dc949149365_97f8aa674fd9", "detail": "User-Agent claims a browser, but the TLS handshake offered no ALPN (typical of HTTP libraries); JA4 t13d190900_9dc949149365_97f8aa674fd9", "method": "GET", "path": "/account", "severity": "medium", "timestamp": 1797524099.315283, "title": "Client pretends to be a browser \u2014 TLS fingerprint says otherwise", "triage": null, "type": "ja4_browser_mismatch"}
+2026-12-17 16:14:59,316 WARNING signalmoat.alerts signalmoat alert {"action_taken": "allowed; review and revoke the session if unexpected", "agent": "unclassified", "client_ip": "203.0.113.92", "dedupe_key": "session|tls_change|721ab681318a2a0b", "detail": "session first seen with TLS client t13d1516h2_8daaf6152771_d8a2da3f94cd from 198.18.101.0/24, now t13d190900_9dc949149365_97f8aa674fd9 from 203.0.113.0/24 with the same browser headers: typical of a stolen cookie replayed by a tool (session #721ab681318a2a0b)", "method": "GET", "path": "/account", "severity": "high", "timestamp": 1797524099.3156419, "title": "Session token replayed from a different TLS client \u2014 possible stolen cookie", "triage": null, "type": "session_tls_change"}
+2026-12-17 16:14:59,317 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:15:00,822 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:15:00,829 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:15:00,833 INFO signalmoat.alerts signalmoat alert {"action_taken": "allowed; review and revoke the session if unexpected", "agent": "unclassified", "client_ip": "203.0.113.93", "dedupe_key": "session|country_change|5a50078a14c25c24", "detail": "session moved from country IN (198.18.102.0/24) to RU (203.0.113.0/24) (session #5a50078a14c25c24)", "method": "GET", "path": "/account", "severity": "medium", "timestamp": 1797524100.8318343, "title": "Session moved to another country \u2014 possible session hijack", "triage": null, "type": "session_country_change"}
+2026-12-17 16:15:00,833 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:15:02,339 INFO httpx HTTP Request: POST http://127.0.0.1:9001/login "HTTP/1.1 303 See Other"
+2026-12-17 16:15:02,345 INFO httpx HTTP Request: GET http://127.0.0.1:9001/account "HTTP/1.1 200 OK"
+2026-12-17 16:15:02,348 INFO httpx HTTP Request: POST http://127.0.0.1:9001/account/mfa/add "HTTP/1.1 200 OK"
+2026-12-17 16:15:02,349 WARNING signalmoat.alerts signalmoat alert {"action_taken": "observed", "agent": "unclassified", "client_ip": "198.18.103.5", "dedupe_key": "watch|mfa-device-added|198.18.103.5", "detail": "status 200; confirm it was the account owner, and revoke it if not", "method": "POST", "path": "/account/mfa/add", "severity": "high", "timestamp": 1797524102.3486106, "title": "New MFA device added to an account", "triage": null, "type": "sensitive_action"}
+2026-12-17 16:15:02,351 INFO httpx HTTP Request: POST http://127.0.0.1:9001/oauth/device/approve "HTTP/1.1 200 OK"
+2026-12-17 16:15:02,352 WARNING signalmoat.alerts signalmoat alert {"action_taken": "observed", "agent": "unclassified", "client_ip": "198.18.103.5", "dedupe_key": "watch|device-code-approved|198.18.103.5", "detail": "status 200; confirm it was the account owner, and revoke it if not", "method": "POST", "path": "/oauth/device/approve", "severity": "critical", "timestamp": 1797524102.3518806, "title": "Sensitive action 'device-code-approved' succeeded", "triage": null, "type": "sensitive_action"}
+2026-12-17 16:15:04,469 WARNING signalmoat.state shared state server unreachable (Error 111 connecting to 127.0.0.1:6390. Connect call failed ('127.0.0.1', 6390).); failing fast for 5.0s
+2026-12-17 16:15:04,469 ERROR signalmoat signalmoat inspection failed
+Traceback (most recent call last):
+  File "/tmp/rel/lib/python3.13/site-packages/redis/asyncio/connection.py", line 1106, in connect_check_health
+    await self._connect()
+  File "/tmp/rel/lib/python3.13/site-packages/redis/asyncio/connection.py", line 1893, in _connect
+    reader, writer = await asyncio.open_connection(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **self._connection_arguments()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/asyncio/streams.py", line 48, in open_connection
+    transport, _ = await loop.create_connection(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        lambda: protocol, host, port, **kwds)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 1172, in create_connection
+    raise exceptions[0]
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 1147, in create_connection
+    sock = await self._connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+        exceptions, addrinfo, laddr_infos)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 1046, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "/usr/local/lib/python3.13/asyncio/selector_events.py", line 643, in sock_connect
+    return await fut
+           ^^^^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/selector_events.py", line 683, in _sock_connect_cb
+    raise OSError(err, f'Connect call failed {address}')
+ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 6390)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/state.py", line 212, in _call
+    return await coro
+           ^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/redis/asyncio/client.py", line 979, in execute_command
+    conn = self.connection or await pool.get_connection()
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/redis/utils.py", line 365, in async_wrapper
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/redis/asyncio/connection.py", line 3340, in get_connection
+    await self.ensure_connection(connection)
+  File "/tmp/rel/lib/python3.13/site-packages/redis/asyncio/connection.py", line 3398, in ensure_connection
+    await connection.connect()
+  File "/tmp/rel/lib/python3.13/site-packages/redis/asyncio/connection.py", line 1075, in connect
+    await self.retry.call_with_retry(
+    ...<7 lines>...
+    )
+  File "/tmp/rel/lib/python3.13/site-packages/redis/asyncio/retry.py", line 94, in call_with_retry
+    raise error
+  File "/tmp/rel/lib/python3.13/site-packages/redis/asyncio/retry.py", line 74, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/redis/asyncio/connection.py", line 1137, in connect_check_health
+    raise conn_error from e
+redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:6390. Connect call failed ('127.0.0.1', 6390).
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/middleware.py", line 71, in __call__
+    verdict = await self.engine.inspect(request, peer)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/engine.py", line 253, in inspect
+    return await self._inspect(request, peer_ip)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/engine.py", line 274, in _inspect
+    if self.enforcing and ip_known and await self.state.is_banned(client_ip):
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/state.py", line 237, in is_banned
+    return bool(await self._call(self._redis.exists(self.key(NS_BAN, key))))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/state.py", line 214, in _call
+    self._trip(exc)
+    ~~~~~~~~~~^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/state.py", line 220, in _trip
+    raise StateUnavailable(str(exc)) from exc
+signalmoat.state.StateUnavailable: Error 111 connecting to 127.0.0.1:6390. Connect call failed ('127.0.0.1', 6390).
+2026-12-17 16:15:04,475 WARNING signalmoat.alerts shared alert de-duplication unavailable: shared state server marked down; retrying shortly
+2026-12-17 16:15:04,475 WARNING signalmoat.alerts signalmoat alert {"action_taken": "requests pass unscreened, except fail_closed_paths (503)", "agent": "-", "client_ip": "unknown", "dedupe_key": "state_unavailable", "detail": "Error 111 connecting to 127.0.0.1:6390. Connect call failed ('127.0.0.1', 6390).; fail_open=True", "method": "GET", "path": "/", "severity": "critical", "timestamp": 1797524104.46948, "title": "SignalMoat cannot reach its shared state store \u2014 requests are not fully screened", "triage": null, "type": "state_unavailable"}
+2026-12-17 16:15:04,476 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:15:04,478 ERROR signalmoat signalmoat inspection failed
+Traceback (most recent call last):
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/middleware.py", line 71, in __call__
+    verdict = await self.engine.inspect(request, peer)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/engine.py", line 253, in inspect
+    return await self._inspect(request, peer_ip)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/engine.py", line 274, in _inspect
+    if self.enforcing and ip_known and await self.state.is_banned(client_ip):
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/state.py", line 237, in is_banned
+    return bool(await self._call(self._redis.exists(self.key(NS_BAN, key))))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/state.py", line 210, in _call
+    raise StateUnavailable("shared state server marked down; retrying shortly")
+signalmoat.state.StateUnavailable: shared state server marked down; retrying shortly
+2026-12-17 16:15:04,479 INFO httpx HTTP Request: GET http://127.0.0.1:9001/products/3 "HTTP/1.1 200 OK"
+2026-12-17 16:15:04,480 ERROR signalmoat signalmoat inspection failed
+Traceback (most recent call last):
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/middleware.py", line 71, in __call__
+    verdict = await self.engine.inspect(request, peer)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/engine.py", line 253, in inspect
+    return await self._inspect(request, peer_ip)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/engine.py", line 274, in _inspect
+    if self.enforcing and ip_known and await self.state.is_banned(client_ip):
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/state.py", line 237, in is_banned
+    return bool(await self._call(self._redis.exists(self.key(NS_BAN, key))))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/state.py", line 210, in _call
+    raise StateUnavailable("shared state server marked down; retrying shortly")
+signalmoat.state.StateUnavailable: shared state server marked down; retrying shortly
+2026-12-17 16:15:04,482 ERROR signalmoat signalmoat inspection failed
+Traceback (most recent call last):
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/middleware.py", line 71, in __call__
+    verdict = await self.engine.inspect(request, peer)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/engine.py", line 253, in inspect
+    return await self._inspect(request, peer_ip)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/engine.py", line 274, in _inspect
+    if self.enforcing and ip_known and await self.state.is_banned(client_ip):
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/state.py", line 237, in is_banned
+    return bool(await self._call(self._redis.exists(self.key(NS_BAN, key))))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/state.py", line 210, in _call
+    raise StateUnavailable("shared state server marked down; retrying shortly")
+signalmoat.state.StateUnavailable: shared state server marked down; retrying shortly
+2026-12-17 16:15:04,483 ERROR signalmoat signalmoat inspection failed
+Traceback (most recent call last):
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/middleware.py", line 71, in __call__
+    verdict = await self.engine.inspect(request, peer)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/engine.py", line 253, in inspect
+    return await self._inspect(request, peer_ip)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/engine.py", line 274, in _inspect
+    if self.enforcing and ip_known and await self.state.is_banned(client_ip):
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/state.py", line 237, in is_banned
+    return bool(await self._call(self._redis.exists(self.key(NS_BAN, key))))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/state.py", line 210, in _call
+    raise StateUnavailable("shared state server marked down; retrying shortly")
+signalmoat.state.StateUnavailable: shared state server marked down; retrying shortly
+2026-12-17 16:15:04,485 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:15:04,486 ERROR signalmoat signalmoat inspection failed
+Traceback (most recent call last):
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/middleware.py", line 71, in __call__
+    verdict = await self.engine.inspect(request, peer)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/engine.py", line 253, in inspect
+    return await self._inspect(request, peer_ip)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/engine.py", line 274, in _inspect
+    if self.enforcing and ip_known and await self.state.is_banned(client_ip):
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/state.py", line 237, in is_banned
+    return bool(await self._call(self._redis.exists(self.key(NS_BAN, key))))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rel/lib/python3.13/site-packages/signalmoat/state.py", line 210, in _call
+    raise StateUnavailable("shared state server marked down; retrying shortly")
+signalmoat.state.StateUnavailable: shared state server marked down; retrying shortly
+2026-12-17 16:15:12,043 INFO httpx HTTP Request: GET http://127.0.0.1:9001/ "HTTP/1.1 200 OK"
+2026-12-17 16:15:12,045 WARNING signalmoat.alerts signalmoat alert {"action_taken": "blocked; IP banned", "agent": "automation:curl", "client_ip": "203.0.113.99", "dedupe_key": "honeypot|203.0.113.99", "detail": "User-Agent: curl/8.11", "method": "GET", "path": "/.git/config", "severity": "critical", "timestamp": 1797524112.0447965, "title": "Decoy path requested \u2014 someone is probing this app", "triage": null, "type": "honeypot_hit"}
+2026-12-17 16:15:14,519 INFO uvicorn.error Shutting down
+2026-12-17 16:15:14,620 INFO uvicorn.error Waiting for application shutdown.
+2026-12-17 16:15:14,621 INFO uvicorn.error Application shutdown complete.
+2026-12-17 16:15:14,621 INFO uvicorn.error Finished server process [1180]

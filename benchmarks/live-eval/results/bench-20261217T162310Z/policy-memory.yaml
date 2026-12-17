@@ -1,0 +1,101 @@
+agent_networks:
+  Googlebot: google
+alerts:
+  cooldown_seconds: 60
+  sinks:
+  - min_severity: low
+    type: log
+fail_closed_paths:
+- /login
+- /checkout*
+- /admin*
+fail_open: true
+honeypots:
+  ban_seconds: 3600
+  enabled: true
+  paths:
+  - /.env
+  - /.git/*
+  - /backup*
+  - /wp-login.php
+  - /phpmyadmin*
+  - /admin-old*
+  response_status: 404
+ja4:
+  alert_on_browser_mismatch: true
+  enabled: true
+  header: cf-ja4
+login:
+  enabled: true
+  global_threshold: 50
+  outcome_header: x-signalmoat-auth
+  paths:
+  - /login
+  per_account_threshold: 5
+  per_ip_threshold: 10
+  window_seconds: 60
+mode: enforce
+network_files:
+  google: /home/user/signalmoat/benchmarks/live-eval/lists/googlebot.json
+rate_limits:
+- action: block
+  key: network
+  limit: 20
+  methods:
+  - POST
+  name: signup-flood
+  paths:
+  - /signup
+  severity: medium
+  window_seconds: 60
+rules:
+- action: allow
+  agents:
+  - verified
+  name: allow-verified-agents
+- action: block
+  agents:
+  - declared
+  - automation
+  methods:
+  - POST
+  - PUT
+  - PATCH
+  name: no-unverified-bots-on-forms
+  paths:
+  - /login
+  - /signup
+  - /api/forms/*
+  - /checkout*
+  severity: high
+scan:
+  ban_seconds: 600
+  distinct_paths: 30
+  enabled: true
+  key: ip
+  window_seconds: 60
+session:
+  alert_on_tls_change: true
+  cookie_names:
+  - sessionid
+  country_header: cf-ipcountry
+state:
+  backend: memory
+trusted_proxy_hops: 1
+version: 1
+watch:
+- name: mfa-device-added
+  paths:
+  - /account/mfa/*
+  title: New MFA device added to an account
+- name: device-code-approved
+  paths:
+  - /oauth/device/approve
+  severity: critical
+web_bot_auth:
+  enabled: true
+  max_signature_age_seconds: 300
+  require_nonce: true
+  trusted_agents:
+  - name: research-agent
+    signature_agent: https://agent.test:8443

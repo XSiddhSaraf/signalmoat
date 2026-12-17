@@ -1,0 +1,129 @@
+{
+  "run": {
+    "id": "20261217T162407Z",
+    "signalmoat_version": "signalmoat 0.5.0",
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39",
+    "cpu_count": 4,
+    "note": "app, proxies, Redis and load generator share one machine"
+  },
+  "results": [
+    {
+      "target": "direct to app",
+      "requests": 3000,
+      "concurrency": 1,
+      "errors": 0,
+      "seconds": 3.364,
+      "rps": 891.8,
+      "mean_ms": 1.118,
+      "p50_ms": 1.051,
+      "p90_ms": 1.474,
+      "p99_ms": 2.503,
+      "max_ms": 4.544
+    },
+    {
+      "target": "SignalMoat proxy, memory state",
+      "requests": 3000,
+      "concurrency": 1,
+      "errors": 0,
+      "seconds": 7.276,
+      "rps": 412.3,
+      "mean_ms": 2.422,
+      "p50_ms": 2.272,
+      "p90_ms": 3.287,
+      "p99_ms": 5.143,
+      "max_ms": 9.964
+    },
+    {
+      "target": "SignalMoat proxy, Redis state",
+      "requests": 3000,
+      "concurrency": 1,
+      "errors": 0,
+      "seconds": 7.75,
+      "rps": 387.1,
+      "mean_ms": 2.58,
+      "p50_ms": 2.365,
+      "p90_ms": 3.59,
+      "p99_ms": 5.235,
+      "max_ms": 9.821
+    },
+    {
+      "target": "direct to app",
+      "requests": 3000,
+      "concurrency": 8,
+      "errors": 0,
+      "seconds": 3.249,
+      "rps": 923.4,
+      "mean_ms": 8.651,
+      "p50_ms": 6.188,
+      "p90_ms": 9.212,
+      "p99_ms": 12.672,
+      "max_ms": 1159.771
+    },
+    {
+      "target": "SignalMoat proxy, memory state",
+      "requests": 3000,
+      "concurrency": 8,
+      "errors": 0,
+      "seconds": 4.642,
+      "rps": 646.3,
+      "mean_ms": 12.36,
+      "p50_ms": 8.039,
+      "p90_ms": 22.792,
+      "p99_ms": 71.031,
+      "max_ms": 186.693
+    },
+    {
+      "target": "SignalMoat proxy, Redis state",
+      "requests": 3000,
+      "concurrency": 8,
+      "errors": 0,
+      "seconds": 4.938,
+      "rps": 607.5,
+      "mean_ms": 13.154,
+      "p50_ms": 10.856,
+      "p90_ms": 21.353,
+      "p99_ms": 39.702,
+      "max_ms": 89.459
+    },
+    {
+      "target": "direct to app",
+      "requests": 3000,
+      "concurrency": 32,
+      "errors": 0,
+      "seconds": 5.584,
+      "rps": 537.2,
+      "mean_ms": 59.371,
+      "p50_ms": 41.8,
+      "p90_ms": 129.838,
+      "p99_ms": 249.11,
+      "max_ms": 369.687
+    },
+    {
+      "target": "SignalMoat proxy, memory state",
+      "requests": 3000,
+      "concurrency": 32,
+      "errors": 0,
+      "seconds": 6.925,
+      "rps": 433.2,
+      "mean_ms": 73.62,
+      "p50_ms": 52.079,
+      "p90_ms": 154.354,
+      "p99_ms": 336.821,
+      "max_ms": 744.934
+    },
+    {
+      "target": "SignalMoat proxy, Redis state",
+      "requests": 3000,
+      "concurrency": 32,
+      "errors": 0,
+      "seconds": 6.188,
+      "rps": 484.8,
+      "mean_ms": 65.752,
+      "p50_ms": 47.098,
+      "p90_ms": 141.734,
+      "p99_ms": 275.1,
+      "max_ms": 414.972
+    }
+  ]
+}
