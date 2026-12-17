@@ -99,6 +99,21 @@ describe("Express middleware against the real decision API", () => {
     await sidecar.waitForLog('"type": "login_bruteforce"');
   });
 
+  test("the app's sign-in outcome header is reported, also for logins answered with 200", async () => {
+    const app = express();
+    app.use(signalmoat({ url: sidecar.url, token: TOKEN }));
+    app.post("/signin", (req, res) => {
+      res.setHeader("x-signalmoat-auth", "failure; user=alice@example.com");
+      res.json({ ok: false });
+    });
+    const base = await serve(app);
+    for (let i = 0; i < 3; i++) {
+      const r = await fetch(`${base}/signin`, { method: "POST", headers: { "user-agent": BROWSER_UA } });
+      assert.equal(r.status, 200);
+    }
+    await sidecar.waitForLog('"type": "login_account_targeted"');
+  });
+
   test("works as plain node:http middleware without Express", async () => {
     const guard = signalmoat({ url: sidecar.url, token: TOKEN });
     const base = await serve((req, res) =>

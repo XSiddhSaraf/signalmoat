@@ -117,6 +117,108 @@ See [`clients/node`](https://github.com/XSiddhSaraf/signalmoat/tree/main/clients
 | Session hijack | Session cookie reused from a different browser/device | **High** alert |
 | Fake browser | User-Agent claims a browser, JA4 TLS fingerprint says HTTP library ([JA4](#ja4-tls-fingerprints)) | **Medium** alert |
 | Known-bad TLS client | Rule with a `ja4` pattern matches the client's TLS fingerprint | Alert; block in `enforce` |
+| Scanners and attack agents | Many different not-found paths from one IP or /24 in a short window ([scan](#rate-limits-scans-and-networks)) | **High** alert; optional IP ban |
+| Floods (sign-up, SMS, reset, scraping) | Per-path rate limit per IP, network, session or site-wide ([rate limits](#rate-limits-scans-and-networks)) | Alert; 429 in `enforce` |
+| Fake well-known agents | `Googlebot`/`ChatGPT-User` claim from outside the agent's published networks ([agent_networks](#rate-limits-scans-and-networks)) | **High** alert; treated as `automation` |
+| Traffic from relays and fetch services | Rules match on source networks (`networks: [archive]`, `!office`) | Rules decide |
+| Password spraying on one account | App reports `X-SignalMoat-Auth: failure; user=…`, counted per account across IPs ([sign-in outcomes](#sign-in-outcomes-sensitive-actions-and-fail-mode)) | **High** alert |
+| Account taken over | Successful sign-in right after a burst of failures on that account or IP | **Critical** alert |
+| Stolen cookie replayed by a tool | Same session, same browser headers, different TLS client (JA4) or country | **High** / **Medium** alert |
+| Sensitive action | MFA device added, device-code approval, password reset, payout change succeeded (`watch`) | Alert |
+| SignalMoat degraded | Shared state store unreachable | **Critical** alert; `fail_closed_paths` refuse traffic |
+
+## Rate limits, scans and networks
+
+Attack agents in 2026 probe hundreds of thousands of paths a day, spread
+sign-ups and logins over residential proxies, and relay traffic through
+public fetch services. These sections catch them without relying on the
+User-Agent:
+
+```yaml
+rate_limits:                    # first-class velocity limits, evaluated after rules
+  - name: signup-flood
+    paths: ["/signup", "/api/otp/*"]
+    methods: [POST]
+    key: network                # ip | network (/24, /48) | session (cookie; falls back to ip) | global
+    limit: 20
+    window_seconds: 60
+    action: block               # monitor | block (429 in enforce mode)
+    ban_seconds: 0              # optionally ban the IP once exceeded
+
+scan:                           # on by default, alert only
+  distinct_paths: 30            # different not-found paths ...
+  window_seconds: 60            # ... within this window
+  statuses: [404]
+  key: ip                       # or network, against rotating addresses
+  ban_seconds: 0                # > 0 bans in enforce mode
+
+networks:                       # named CIDR lists, usable in rules and rate limits
+  office: ["192.0.2.0/24"]
+network_files:                  # one CIDR per line, or a Google/OpenAI JSON range file
+  google: lists/googlebot.json  #   curl -o lists/googlebot.json https://developers.google.com/static/search/apis/ipranges/googlebot.json
+  archive: lists/archive.txt    # relative to this policy file
+
+agent_networks:                 # declared agents that must come from their published ranges
+  Googlebot: google             # inside: verified; outside: automation + high alert
+
+rules:
+  - name: archive-may-not-post
+    networks: [archive]
+    methods: [POST]
+    paths: ["/login", "/signup", "/xmlrpc.php"]
+    action: block
+  - name: admin-only-from-office
+    networks: ["!office"]       # everywhere except the office
+    paths: ["/admin*"]
+    action: block
+```
+
+Scan detection needs every response, so with it on the Node and .NET
+middleware report each response to the decision API (after the response is
+sent, never delaying it). Set `scan.enabled: false` to report only login and
+watched paths.
+
+## Sign-in outcomes, sensitive actions and fail mode
+
+Many apps answer a failed login with 200 or a redirect, so status codes miss
+it. Let the app say what happened in a response header; SignalMoat counts it
+per IP, per account (only a SHA-256 prefix of the id is kept) and site-wide,
+and raises a **critical** alert when a sign-in succeeds right after a burst of
+failures:
+
+```
+X-SignalMoat-Auth: failure; user=<account id or your own opaque id>
+X-SignalMoat-Auth: success; user=<account id>
+```
+
+```yaml
+login:
+  paths: ["/login"]
+  outcome_header: x-signalmoat-auth   # "" disables; removed from responses by the Python middleware and proxy
+  per_account_threshold: 5
+  success_statuses: [303]             # optional: statuses on login paths that mean success
+
+session:
+  cookie_names: ["sessionid"]
+  alert_on_tls_change: true           # needs the ja4 section: same cookie, different TLS client
+  country_header: cf-ipcountry        # needs trusted_proxy_hops >= 1
+
+watch:                                # alert whenever one of these succeeds
+  - name: mfa-device-added
+    paths: ["/account/mfa/*"]
+    title: "New MFA device added to an account"
+  - name: device-code-approved
+    paths: ["/oauth/device/approve"]
+    severity: critical
+
+fail_open: true
+fail_closed_paths: ["/login", "/checkout*", "/admin*"]   # refuse (503) here when SignalMoat cannot screen
+```
+
+If the shared state store goes down SignalMoat raises one **critical**
+`state_unavailable` alert, lets ordinary traffic through (with `fail_open`)
+and refuses requests to `fail_closed_paths`. The Node and .NET middleware
+honour this too: the decision API answers those paths with a block decision.
 
 ## Several workers or hosts: shared state in Redis
 
@@ -258,8 +360,13 @@ and .NET middleware) if you prefer requests to be refused instead.
 - **Next.js / edge runtimes** cannot see the response status, so failed-login
   monitoring needs the Express middleware or the reverse proxy; see
   [`clients/node`](https://github.com/XSiddhSaraf/signalmoat/tree/main/clients/node) for how the client address is determined.
-- Session-hijack detection compares User-Agent and Accept-Language, so a
-  browser auto-update can cause a false positive. It alerts; it never blocks.
+- Session-hijack detection compares User-Agent and Accept-Language (and, when
+  enabled, the TLS client and country), so a browser auto-update can cause a
+  false positive. It alerts; it never blocks. Fingerprints over QUIC and TCP are
+  not compared with each other, because browsers switch between them.
+- Network lists are files you keep up to date; SignalMoat does not download them.
+- The .NET middleware does not forward the sign-in outcome header yet; status
+  codes on login paths still work there.
 - Web Bot Auth is an IETF **draft**; the verifier implements Ed25519 signatures
   with `@method`, `@authority`, `@scheme`, `@path`, `@query` and header
   components (including `;key=` dictionary members). Key-directory response

@@ -58,8 +58,14 @@ function originForm(target: string): string {
   }
 }
 
+function headerText(value: number | string | string[] | undefined): string | null {
+  if (value === undefined) return null;
+  return Array.isArray(value) ? value.join(", ") : String(value);
+}
+
 export function signalmoat(options: SignalMoatOptions): SignalMoatMiddleware {
   const client = new SignalMoatClient(options);
+  const outcomeHeader = (options.outcomeHeader ?? "x-signalmoat-auth").toLowerCase();
 
   return (req, res, next) => {
     const method = req.method ?? "GET";
@@ -87,10 +93,19 @@ export function signalmoat(options: SignalMoatOptions): SignalMoatMiddleware {
           res.end(body);
           return;
         }
-        if (decision.reportResponse && decision.clientIp !== null) {
+        if (decision.clientIp !== null && (decision.reportResponse || outcomeHeader !== "")) {
           const clientIp = decision.clientIp;
           res.once("finish", () => {
-            client.report({ clientIp, method, target: originForm(target), agent: decision.agent.label, status: res.statusCode });
+            const auth = outcomeHeader === "" ? null : headerText(res.getHeader(outcomeHeader));
+            if (!decision.reportResponse && auth === null) return;
+            client.report({
+              clientIp,
+              method,
+              target: originForm(target),
+              agent: decision.agent.label,
+              status: res.statusCode,
+              auth,
+            });
           });
         }
         next();

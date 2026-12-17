@@ -5,7 +5,7 @@ every request and act on the answer. Run it next to your app and keep it
 off the public internet -- bind it to localhost or a private network.
 
     POST /v1/inspect    -> {"action": "allow" | "block", ...}
-    POST /v1/response   -> 204 (reports the app's response status, for login monitoring)
+    POST /v1/response   -> 204 (reports the app's response: scan, watch and sign-in monitoring)
     GET  /_signalmoat/health
 
 Every /v1 call must carry ``Authorization: Bearer <SIGNALMOAT_API_TOKEN>``.
@@ -56,6 +56,8 @@ class ResponseReport(_Model):
     target: str = Field(pattern=r"^/")
     agent: str = "unclassified"
     status: int = Field(ge=100, le=599)
+    #: Value of the app's sign-in outcome header (``login.outcome_header``), if it set one.
+    auth: Optional[str] = None
 
 
 class DecisionAPI:
@@ -133,15 +135,15 @@ class DecisionAPI:
             verdict = await self.engine.inspect(request, req.peer_ip)
         except Exception:
             log.exception("signalmoat inspection failed")
-            if not self.engine.config.fail_open:
-                await respond_json(send, 503, {"error": "request could not be screened"})
-                return
+            # Answer with a decision either way: a refusal here would make the calling
+            # middleware fall back to its own fail-open setting and ignore fail_closed_paths.
+            fail_open = self.engine.fail_open_for(request.path)
             await respond_json(
                 send,
                 200,
                 {
-                    "action": "allow",
-                    "status": None,
+                    "action": "allow" if fail_open else "block",
+                    "status": None if fail_open else 503,
                     "agent": {"kind": "unclassified", "name": None, "label": "unclassified"},
                     "client_ip": None,
                     "report_response": False,
@@ -171,8 +173,9 @@ class DecisionAPI:
                 path=report.target,
                 agent=report.agent,
                 status=report.status,
+                auth_outcome=report.auth,
             )
         except Exception:
-            log.exception("signalmoat login monitoring failed")
+            log.exception("signalmoat response monitoring failed")
         await send({"type": "http.response.start", "status": 204, "headers": []})
         await send({"type": "http.response.body", "body": b""})

@@ -94,7 +94,7 @@ def test_allow_block_and_ban(api):
         "status": None,
         "agent": {"kind": "unclassified", "name": None, "label": "unclassified"},
         "client_ip": "203.0.113.5",
-        "report_response": False,
+        "report_response": True,  # scan detection watches every response
         "degraded": False,
     }
     assert bot.json()["action"] == "block" and bot.json()["status"] == 403
@@ -151,7 +151,8 @@ def test_fail_open_and_fail_closed_on_engine_errors(monkeypatch):
     (opened,) = call(open_api, ("POST", "/v1/inspect", {"json": inspect_body(), "headers": AUTH}))
     (closed,) = call(closed_api, ("POST", "/v1/inspect", {"json": inspect_body(), "headers": AUTH}))
     assert opened.json()["action"] == "allow" and opened.json()["degraded"] is True
-    assert closed.status_code == 503
+    assert closed.status_code == 200
+    assert closed.json()["action"] == "block" and closed.json()["status"] == 503 and closed.json()["degraded"] is True
 
 
 def test_cli_validates_config_and_refuses_to_start_without_a_token(tmp_path, monkeypatch, capsys):

@@ -87,6 +87,7 @@ Two things to know for Next.js and other web-standard runtimes:
 | `timeoutMs` | `500` | How long to wait for a decision |
 | `failOpen` | `true` | If the decision API is down: `true` lets requests through, `false` answers 503 |
 | `onError` | throttled `console.warn` | Called when the decision API is unreachable or errors |
+| `outcomeHeader` | `"x-signalmoat-auth"` | Response header in which your app reports sign-in outcomes (`failure; user=<id>`); forwarded to the decision API. Must match `login.outcome_header`. `""` disables it |
 
 ## Requirements
 
