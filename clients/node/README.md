@@ -1,6 +1,8 @@
-<img src="https://raw.githubusercontent.com/XSiddhSaraf/signalmoat/main/assets/signalmoat-icon-256.png" alt="SignalMoat" width="96" height="96" align="right">
+<p align="center">
+  <img src="https://raw.githubusercontent.com/XSiddhSaraf/signalmoat/main/assets/signalmoat-icon-256.png" alt="SignalMoat logo" width="112" height="112">
+</p>
 
-# signalmoat (Node.js)
+<h1 align="center">signalmoat (Node.js)</h1>
 
 SignalMoat middleware for **Express**, **Next.js** and any Node server.
 Know which AI agent is calling your app, decide what each one may do, and get
