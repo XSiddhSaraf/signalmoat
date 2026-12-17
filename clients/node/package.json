@@ -1,7 +1,7 @@
 {
   "name": "signalmoat",
-  "version": "0.4.0",
-  "description": "SignalMoat middleware for Express, Next.js and any Node server: verify AI agents, enforce per-agent policies, get early warning of attacks.",
+  "version": "0.5.0",
+  "description": "SignalMoat middleware for Express, Next.js and any Node server: verify AI agents, enforce per-agent policies and rate limits, get early warning of scanners, credential stuffing and account takeover.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",

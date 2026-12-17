@@ -7,7 +7,7 @@ Know *which* AI agent is calling your app, decide what each one may do, and get
 an alert within seconds when someone probes your app, brute-forces logins or
 replays a stolen session.
 
-> Status: **alpha (0.4)**. Start in `monitor` mode. APIs may change before 1.0.
+> Status: **alpha (0.5)**. Start in `monitor` mode. APIs may change before 1.0.
 > SignalMoat was called **SentryCove** up to version 0.2.1; see the [changelog](https://github.com/XSiddhSaraf/signalmoat/blob/main/CHANGELOG.md) for what to rename.
 
 **New here? Follow the [Getting Started guide](https://github.com/XSiddhSaraf/signalmoat/blob/main/GETTING_STARTED.md)**
@@ -379,6 +379,7 @@ and .NET middleware) if you prefer requests to be refused instead.
 - [x] ~~Publish to PyPI, npm, NuGet and a container registry~~ — **✅ Completed**
 - [x] ~~Shared state via Redis; WebSocket proxying; JA4 TLS fingerprints~~ — **✅ Completed**
 - [x] ~~LLM-assisted alert triage: plain-language "what happened, how bad, what to do"~~ — **✅ Completed**
+- [x] ~~Rate limits, scan detection, source networks, per-account sign-in monitoring, session TLS/country checks, sensitive-action watch, per-path fail mode~~ — **✅ Completed (0.5)**
 - [ ] Optional hosted console: fleet view, shared threat intelligence, team alert routing
 
 ## Repository layout
