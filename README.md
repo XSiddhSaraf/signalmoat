@@ -13,6 +13,14 @@ replays a stolen session.
 **New here? Follow the [Getting Started guide](https://github.com/XSiddhSaraf/signalmoat/blob/main/GETTING_STARTED.md)**
 — install, write a policy, plug it in, get alerts — for Python, Node, ASP.NET Core or any app via the reverse proxy.
 
+**See how it works:** the [interactive architecture tour](https://xsiddhsaraf.github.io/signalmoat/architecture/)
+follows a request through the nine checks for nine traffic and attack scenarios
+(signed agents, honeypot probes, fake crawlers, path scans, credential stuffing,
+session hijacks and more). Switch the front door and monitor/enforce mode to see
+how the outcome changes.
+
+<a href="https://xsiddhsaraf.github.io/signalmoat/architecture/"><img src="https://raw.githubusercontent.com/XSiddhSaraf/signalmoat/main/assets/architecture-preview.png" alt="SignalMoat architecture: callers, TLS edge, three front doors, the nine-check decision engine, state store and alert pipeline" width="100%"></a>
+
 ## Why
 
 Bot traffic is no longer "bot vs human". AI agents browse with real browsers
